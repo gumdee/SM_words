@@ -1,0 +1,2204 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>핑크 100단어 고양이 발자국 마스터</title>
+  <style>
+    :root {
+      --primary: #ec4899;
+      --primary-dark: #db2777;
+      --primary-light: #fdf2f8;
+      --success: #e11d48;
+      --danger: #be123c;
+      --paw: #f43f5e;
+      --paw-dark: #be185d;
+      --paw-bg: #ffe4ef;
+      --paw-border: #f472b6;
+      --card: rgba(255, 250, 252, 0.96);
+      --text: #3b0a26;
+      --muted: #8a4b6b;
+      --border: #fbcfe8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: linear-gradient(135deg, #ffd6e7 0%, #fbcfe8 48%, #ffe8f2 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      color: var(--text);
+      line-height: 1.45;
+      padding: 14px;
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; }
+
+    header {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      padding: 16px 20px;
+      border-radius: 16px;
+      box-shadow: 0 4px 14px rgba(236, 72, 153, 0.12);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    header h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #831843;
+    }
+    header p { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+
+    .midnight-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #831843;
+      color: #fff1f6;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(131, 24, 67, 0.25);
+    }
+
+    .banner-notice {
+      background: #fce7f3;
+      border: 1.5px solid #f472b6;
+      color: #831843;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+
+    .tab-btn {
+      flex: 1;
+      padding: 11px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: #fff5f9;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .tab-btn:hover { background: #fce7f3; }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #ec4899, #db2777);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(236, 72, 153, 0.35);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 4px 18px rgba(236, 72, 153, 0.12);
+      margin-bottom: 12px;
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s, opacity 0.2s, background 0.2s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+    .btn-success { background: #db2777; color: #fff; }
+    .btn-success:hover:not(:disabled) { background: #be185d; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: #fff; border: 1.5px solid var(--border); color: var(--text); }
+    .btn-outline:hover:not(:disabled) { background: #fdf2f8; border-color: #f472b6; }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
+    .btn-xs { padding: 3px 7px; font-size: 0.7rem; border-radius: 6px; }
+
+    .config-box {
+      background: #fdf2f8;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .slider-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .slider-wrap input[type="range"] { width: 170px; accent-color: var(--primary); cursor: pointer; }
+    .level-pill {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fce7f3;
+      color: #9d174d;
+      border: 1px solid #f9a8d4;
+    }
+
+    .pool-status {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 5px;
+      font-weight: 600;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: #fce7f3;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      border: 1px solid #fbcfe8;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f472b6, #e11d48);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* 10단어마다 나타나는 고양이 얼굴 컬렉션 바 */
+    .cat-milestone-box {
+      background: linear-gradient(135deg, #fff5f9, #ffe4ef);
+      border: 1.5px solid #f9a8d4;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .cat-milestone-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .cat-milestone-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #831843;
+    }
+    .cat-milestone-grid {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 820px) {
+      .cat-milestone-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+    .cat-slot {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1.5px dashed #f9a8d4;
+      border-radius: 12px;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 70px;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+    }
+    .cat-slot.unlocked {
+      background: #ffffff;
+      border: 2px solid #ec4899;
+      box-shadow: 0 3px 10px rgba(236, 72, 153, 0.18);
+      cursor: pointer;
+    }
+    .cat-slot.unlocked:hover {
+      transform: translateY(-2px) scale(1.04);
+    }
+    .cat-slot-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .cat-slot.unlocked .cat-slot-label {
+      color: #be185d;
+    }
+    .cat-locked-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #fdf2f8;
+      border: 1.5px dashed #f472b6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      color: #f472b6;
+      font-weight: 800;
+    }
+    .cat-face-appear {
+      animation: catPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    @keyframes catPop {
+      0% { transform: scale(0.3) rotate(-12deg); opacity: 0; }
+      70% { transform: scale(1.15) rotate(4deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .stamp-grid-100 {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 6px;
+    }
+    @media (max-width: 900px) {
+      .stamp-grid-100 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .stamp-grid-100 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    .stamp-cell {
+      border: 1.5px dashed #f9a8d4;
+      border-radius: 10px;
+      padding: 6px 4px;
+      text-align: center;
+      background: #fffbfc;
+      cursor: pointer;
+      min-height: 68px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      transition: all 0.15s;
+      overflow: hidden;
+      position: relative;
+    }
+    .stamp-cell:hover {
+      border-color: var(--primary);
+      background: #fce7f3;
+      transform: translateY(-1px);
+    }
+    .stamp-cell.mastered {
+      border: 1.5px solid var(--paw-border);
+      background: var(--paw-bg);
+      box-shadow: 0 2px 6px rgba(244, 63, 94, 0.12);
+    }
+
+    .cell-top {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      font-size: 0.63rem;
+      color: var(--muted);
+      font-weight: 700;
+      padding: 0 2px;
+    }
+    .tag-high { color: #9d174d; }
+    .tag-mid { color: #ec4899; }
+
+    .cell-word {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2px;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .paw-stamp {
+      margin-top: 3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transform: rotate(-10deg);
+      animation: pawStampPop 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      filter: drop-shadow(0 1px 2px rgba(219, 39, 119, 0.25));
+    }
+    .paw-stamp svg { width: 24px; height: 24px; display: block; }
+
+    @keyframes pawStampPop {
+      0% { transform: scale(2.2) rotate(-20deg); opacity: 0; }
+      100% { transform: scale(1) rotate(-10deg); opacity: 1; }
+    }
+
+    /* 관련 사진 박스 */
+    .word-photo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .word-photo-frame {
+      width: 164px;
+      height: 124px;
+      border-radius: 12px;
+      border: 2px solid #f9a8d4;
+      background: #fff;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: 0 3px 10px rgba(236, 72, 153, 0.12);
+    }
+    .word-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-placeholder {
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-align: center;
+      padding: 8px;
+      font-weight: 600;
+    }
+    .photo-btn-row { display: flex; gap: 4px; }
+
+    .narrow-wrap { max-width: 720px; margin: 0 auto; }
+    .word-box {
+      padding: 22px 18px;
+      background: #fff5f9;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .study-main-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .study-text-col {
+      flex: 1;
+      min-width: 240px;
+      text-align: center;
+    }
+    .word-main { font-size: 2.25rem; font-weight: 800; color: #500724; }
+    .meaning-main { font-size: 1.25rem; font-weight: 700; color: #be185d; margin-top: 12px; }
+    .example-box {
+      margin-top: 16px;
+      padding: 12px 14px;
+      background: #fff;
+      border-radius: 10px;
+      border-left: 4px solid var(--primary);
+      text-align: left;
+    }
+    .example-en { font-size: 0.95rem; font-weight: 600; }
+    .example-ko { font-size: 0.85rem; color: var(--muted); margin-top: 3px; }
+
+    .master-badge-study {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      background: var(--paw-bg);
+      color: var(--paw-dark);
+      border: 2px solid var(--paw);
+      padding: 3px 9px;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      transform: rotate(-4deg);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      z-index: 2;
+    }
+
+    .audio-prompt {
+      padding: 18px;
+      background: #fdf2f8;
+      border: 2px dashed #f472b6;
+      border-radius: 14px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .audio-controls-col {
+      flex: 1;
+      min-width: 230px;
+      text-align: center;
+    }
+
+    @media (max-width: 560px) {
+      .study-main-row, .audio-prompt { justify-content: center; }
+    }
+
+    .input-group { margin-bottom: 14px; }
+    .input-group label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 5px; color: #831843; }
+    .input-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-size: 1.05rem;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+    .input-group input:focus { border-color: var(--primary); }
+
+    .feedback-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1.5px solid;
+    }
+    .feedback-pass { background: var(--paw-bg); border-color: var(--paw-border); color: #831843; }
+    .feedback-fail { background: #fff1f2; border-color: #fda4af; color: #9f1239; }
+
+    .milestone-toast {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #ffffff;
+      border: 2px solid #ec4899;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #831843;
+      font-weight: 800;
+      font-size: 0.9rem;
+      animation: catPop 0.35s ease-out;
+    }
+
+    .wrong-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 12px;
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      font-size: 0.88rem;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(80, 7, 36, 0.45);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 999;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff9fb;
+      border: 1.5px solid var(--border);
+      width: 100%;
+      max-width: 560px;
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .modal textarea {
+      width: 100%;
+      height: 170px;
+      padding: 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      margin: 10px 0;
+      font-family: monospace;
+      font-size: 0.84rem;
+      background: #fff;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>
+          <svg width="24" height="24" viewBox="0 0 48 50" aria-hidden="true">
+            <ellipse cx="10" cy="24" rx="4.2" ry="5.5" transform="rotate(-22 10 24)" fill="#ec4899"/>
+            <ellipse cx="18.5" cy="16.5" rx="4.2" ry="5.8" transform="rotate(-8 18.5 16.5)" fill="#ec4899"/>
+            <ellipse cx="29.5" cy="16.5" rx="4.2" ry="5.8" transform="rotate(8 29.5 16.5)" fill="#ec4899"/>
+            <ellipse cx="38" cy="24" rx="4.2" ry="5.5" transform="rotate(22 38 24)" fill="#ec4899"/>
+            <path d="M24 29 C15.5 29 11 35.5 13.5 41.5 C15.5 46 20 44.5 24 43.5 C28 44.5 32.5 46 34.5 41.5 C37 35.5 32.5 29 24 29 Z" fill="#ec4899"/>
+          </svg>
+          매일 100단어 고양이 발자국 마스터
+        </h1>
+        <p>밤 12시 자동 리셋! 단어마다 발자국 도장, 열 개 외울 때마다 고양이 얼굴이 나타나요!</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <span class="midnight-pill" id="midnight-countdown">🌙 자정 초기화까지 --:--:--</span>
+        <button class="btn btn-outline btn-sm" onclick="openImportModal()">📥 단어 풀 늘리기</button>
+        <button class="btn btn-outline btn-sm" onclick="resetStampsOnly()">🔄 도장만 초기화</button>
+      </div>
+    </header>
+
+    <div id="midnight-banner" class="banner-notice hidden">
+      <span id="midnight-banner-text">🌙 자정이 지나 어제와 겹치지 않는 새로운 100단어가 생성되었습니다!</span>
+      <button class="btn btn-outline btn-sm" onclick="document.getElementById('midnight-banner').classList.add('hidden')">확인</button>
+    </div>
+
+    <div class="nav-tabs">
+      <button class="tab-btn active" id="tab-board" onclick="switchTab('board')">🐾 100단어 도장판</button>
+      <button class="tab-btn" id="tab-study" onclick="switchTab('study')">📖 1. 단어 암기</button>
+      <button class="tab-btn" id="tab-test" onclick="switchTab('test')">🎧 2. 듣기 시험 (발자국 도장)</button>
+    </div>
+
+    <!-- 1. 100단어 도장판 -->
+    <section id="view-board" class="card">
+      <div class="config-box">
+        <div>
+          <div style="font-size:0.88rem; font-weight:800; margin-bottom:4px; color:#831843;">⚙️ 고등학교 수준 단어 개수 설정 (총 100단어 중)</div>
+          <div class="slider-wrap">
+            <input type="range" id="high-count-slider" min="0" max="100" step="5" value="50" oninput="onSliderMove(this.value)" />
+            <span class="level-pill" id="level-ratio-label">고등 50개 + 중학 기초 50개</span>
+            <button class="btn btn-primary btn-sm" onclick="generateNewNonOverlappingSet()">겹침 없이 새 100단어 받기</button>
+          </div>
+          <div class="pool-status" id="pool-status-text">오늘 날짜: - | 미출제 잔여 단어: 중학 -개 · 고등 -개</div>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" onclick="setPreset(20)">기초위주(고20)</button>
+          <button class="btn btn-outline btn-sm" onclick="setPreset(50)">균형(고50)</button>
+          <button class="btn btn-outline btn-sm" onclick="setPreset(80)">실전(고80)</button>
+          <button class="btn btn-outline btn-sm" onclick="setPreset(100)">수능올인(고100)</button>
+        </div>
+      </div>
+
+      <div class="progress-info">
+        <span id="board-summary">고양이 발자국 도장: 0 / 100 (0%)</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" onclick="switchTab('study')">📖 1번부터 암기하기</button>
+          <button class="btn btn-success btn-sm" onclick="startTest('all')">🎧 100단어 전체 시험</button>
+          <button class="btn btn-primary btn-sm" id="btn-test-unmastered" onclick="startTest('unmastered')">⚡ 미완료 단어만 시험</button>
+        </div>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="board-progress-fill"></div></div>
+
+      <!-- 10단어 달성마다 나타나는 고양이 얼굴 컬렉션 -->
+      <div class="cat-milestone-box">
+        <div class="cat-milestone-header">
+          <span class="cat-milestone-title">🐱 열 개 외울 때마다 고양이 얼굴이 나타나요!</span>
+          <span class="level-pill" id="cat-count-pill">모은 고양이: 0 / 10마리</span>
+        </div>
+        <div class="cat-milestone-grid" id="cat-milestone-grid"></div>
+      </div>
+
+      <div class="stamp-grid-100" id="stamp-grid"></div>
+    </section>
+
+    <!-- 2. 단어 암기 -->
+    <section id="view-study" class="card hidden">
+      <div class="narrow-wrap">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <span class="level-pill" id="study-level">고등 모의</span>
+          <span style="font-weight:800; color:var(--muted);" id="study-counter">1 / 100</span>
+        </div>
+
+        <div class="word-box">
+          <div id="study-mastered-badge" class="master-badge-study hidden">
+            <svg width="15" height="15" viewBox="0 0 48 50" aria-hidden="true">
+              <ellipse cx="10" cy="24" rx="4.2" ry="5.5" transform="rotate(-22 10 24)" fill="#e11d48"/>
+              <ellipse cx="18.5" cy="16.5" rx="4.2" ry="5.8" transform="rotate(-8 18.5 16.5)" fill="#e11d48"/>
+              <ellipse cx="29.5" cy="16.5" rx="4.2" ry="5.8" transform="rotate(8 29.5 16.5)" fill="#e11d48"/>
+              <ellipse cx="38" cy="24" rx="4.2" ry="5.5" transform="rotate(22 38 24)" fill="#e11d48"/>
+              <path d="M24 29 C15.5 29 11 35.5 13.5 41.5 C15.5 46 20 44.5 24 43.5 C28 44.5 32.5 46 34.5 41.5 C37 35.5 32.5 29 24 29 Z" fill="#e11d48"/>
+            </svg>
+            마스터 완료
+          </div>
+
+          <div class="study-main-row">
+            <div class="study-text-col">
+              <div class="word-main" id="study-word">word</div>
+              <div style="margin-top:10px;">
+                <button class="btn btn-outline btn-sm" onclick="speakWord(activeDeck[studyIndex].word)">🔊 발음 듣기</button>
+                <label style="font-size:0.8rem; color:var(--muted); margin-left:8px; cursor:pointer;">
+                  <input type="checkbox" id="auto-speak-study" checked /> 넘길 때 자동 발음
+                </label>
+              </div>
+              <div class="meaning-main" id="study-meaning">뜻</div>
+            </div>
+
+            <div class="word-photo-wrap">
+              <div class="word-photo-frame" id="study-photo-frame">
+                <div class="photo-placeholder">🌸 사진 찾는 중...</div>
+              </div>
+              <div class="photo-btn-row">
+                <button class="btn btn-outline btn-xs" onclick="cyclePhoto('study')">🔄 다른 사진</button>
+                <button class="btn btn-outline btn-xs" onclick="blacklistCurrentPhoto('study')" title="영어/한글 글자가 보이면 영구 제외">🚫 글자제외</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="example-box">
+            <div class="example-en" id="study-ex-en"></div>
+            <div class="example-ko" id="study-ex-ko"></div>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; margin-bottom:14px;">
+          <button class="btn btn-outline" style="flex:1;" onclick="moveStudy(-1)">⬅ 이전 단어</button>
+          <button class="btn btn-primary" style="flex:1;" onclick="moveStudy(1)">다음 단어 ➡</button>
+        </div>
+
+        <button class="btn btn-success" style="width:100%;" onclick="startTest('all')">
+          🎧 다 외웠어요! 100단어 시험 보고 고양이 발자국 찍기
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. 듣기 시험 모드 -->
+    <section id="view-test" class="card hidden">
+      <div class="narrow-wrap">
+        <div id="test-active-area">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span class="level-pill" id="test-mode-badge">전체 100단어 시험</span>
+            <span style="font-weight:800; color:var(--muted);" id="test-counter">1 / 100</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="test-progress-fill"></div></div>
+
+          <div class="audio-prompt">
+            <div class="audio-controls-col">
+              <p style="font-size:0.9rem; font-weight:700; color:#9d174d; margin-bottom:12px;">
+                🎧 음성을 듣고 영어 스펠링과 한국어 뜻을 입력하세요<br>
+                <span style="font-size:0.78rem; color:var(--muted);">(맞히면 발자국 도장 꾹! 10개마다 고양이 얼굴 등장!)</span>
+              </p>
+              <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-primary" onclick="speakTestWord(1.0)">🔊 다시 듣기</button>
+                <button class="btn btn-outline" onclick="speakTestWord(0.7)">🐢 느리게 듣기</button>
+              </div>
+              <div style="margin-top:10px;">
+                <label style="font-size:0.78rem; color:var(--muted); cursor:pointer;">
+                  <input type="checkbox" id="toggle-test-photo" checked onchange="toggleTestPhotoVisibility()" /> 🖼️ 옆에 관련 사진 힌트 보기
+                </label>
+              </div>
+            </div>
+
+            <div class="word-photo-wrap" id="test-photo-wrap">
+              <div class="word-photo-frame" id="test-photo-frame">
+                <div class="photo-placeholder">🌸 사진 찾는 중...</div>
+              </div>
+              <div class="photo-btn-row">
+                <button class="btn btn-outline btn-xs" onclick="cyclePhoto('test')">🔄 다른 사진</button>
+                <button class="btn btn-outline btn-xs" onclick="blacklistCurrentPhoto('test')" title="영어/한글 글자가 보이면 영구 제외">🚫 글자제외</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="input-spelling">1. 영어 스펠링 (Spelling)</label>
+            <input type="text" id="input-spelling" placeholder="들리는 영단어 스펠링 입력" autocomplete="off" spellcheck="false" />
+          </div>
+          <div class="input-group">
+            <label for="input-meaning">2. 한국어 뜻 (Meaning)</label>
+            <input type="text" id="input-meaning" placeholder="한국어 뜻 입력" autocomplete="off" />
+          </div>
+
+          <button class="btn btn-primary" id="btn-submit-answer" style="width:100%;" onclick="submitTestAnswer()">
+            제출하고 채점하기 (Enter)
+          </button>
+
+          <div id="test-feedback" class="feedback-box hidden"></div>
+
+          <button class="btn btn-success hidden" id="btn-next-question" style="width:100%; margin-top:12px;" onclick="nextTestQuestion()">
+            다음 문제로 ➡ (Enter)
+          </button>
+        </div>
+
+        <div id="test-result-area" class="hidden" style="text-align:center; padding:16px 0;">
+          <h2 id="result-title" style="font-size:1.5rem; margin-bottom:6px; color:#831843;">시험 결과</h2>
+          <p id="result-desc" style="color:var(--muted); margin-bottom:16px;"></p>
+
+          <div id="wrong-words-section" class="hidden" style="text-align:left; margin-bottom:16px;">
+            <h3 style="font-size:0.98rem; color:var(--danger); margin-bottom:8px;">❌ 틀린 단어 (마지막 재시험 대상)</h3>
+            <div id="wrong-words-container" style="max-height:260px; overflow-y:auto;"></div>
+            <button class="btn btn-danger" style="width:100%; margin-top:12px;" onclick="startTest('retry')">
+              🔥 틀린 단어만 마지막 재시험 보기
+            </button>
+          </div>
+
+          <div style="display:flex; gap:10px;">
+            <button class="btn btn-outline" style="flex:1;" onclick="switchTab('board')">🐾 100단어 도장판 보기</button>
+            <button class="btn btn-primary" style="flex:1;" onclick="startTest('all')">🔄 100단어 다시 시험</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 단어 풀 추가 모달 -->
+  <div class="modal-backdrop" id="import-modal">
+    <div class="modal">
+      <h2 style="font-size:1.15rem; margin-bottom:6px; color:#831843;">📥 단어 풀 늘리기 (자정 겹침 방지용 추가)</h2>
+      <p style="font-size:0.82rem; color:var(--muted);">
+        추가한 단어는 기본 300단어 풀에 합쳐져 자정마다 겹치지 않게 출제됩니다.<br>
+        형식: <b>영단어 | 뜻1, 뜻2 | 예문(선택) | 해석(선택) | 중학 또는 고등</b>
+      </p>
+      <textarea id="import-textarea" placeholder="resilient | 회복력 있는, 탄력적인 | Kids are very resilient. | 아이들은 회복력이 빠르다. | 고등"></textarea>
+      <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-outline btn-sm" onclick="clearHistoryAll()">출제 기록 전체 리셋</button>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-outline" onclick="closeImportModal()">취소</button>
+          <button class="btn btn-primary" onclick="addWordsToPool()">단어 풀에 추가하기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function getCatPawSVG(size = 24, color = "#ec4899") {
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 48 50" aria-label="고양이 발자국 도장">
+          <ellipse cx="10" cy="24" rx="4.2" ry="5.5" transform="rotate(-22 10 24)" fill="${color}"/>
+          <ellipse cx="18.5" cy="16.5" rx="4.2" ry="5.8" transform="rotate(-8 18.5 16.5)" fill="${color}"/>
+          <ellipse cx="29.5" cy="16.5" rx="4.2" ry="5.8" transform="rotate(8 29.5 16.5)" fill="${color}"/>
+          <ellipse cx="38" cy="24" rx="4.2" ry="5.5" transform="rotate(22 38 24)" fill="${color}"/>
+          <path d="M24 29 C15.5 29 11 35.5 13.5 41.5 C15.5 46 20 44.5 24 43.5 C28 44.5 32.5 46 34.5 41.5 C37 35.5 32.5 29 24 29 Z" fill="${color}"/>
+        </svg>
+      `;
+    }
+
+    // 10단어 달성마다 나타나는 10마리의 귀여운 고양이 얼굴 SVG
+    const CAT_THEMES = [
+      { name: "리본냥", fur: "#fff5f8", ear: "#f472b6", eye: "round", acc: "ribbon" },
+      { name: "윙크냥", fur: "#ffe4ec", ear: "#ec4899", eye: "wink", acc: "" },
+      { name: "눈웃음냥", fur: "#ffedd5", ear: "#fb7185", eye: "happy", acc: "" },
+      { name: "라벤더냥", fur: "#f3e8ff", ear: "#db2777", eye: "sparkle", acc: "" },
+      { name: "하트눈냥", fur: "#fff1f2", ear: "#f43f5e", eye: "heart", acc: "" },
+      { name: "치즈태비냥", fur: "#fef3c7", ear: "#f59e0b", eye: "round", acc: "stripe" },
+      { name: "벚꽃냥", fur: "#fce7f3", ear: "#ec4899", eye: "happy", acc: "flower" },
+      { name: "베리냥", fur: "#fbcfe8", ear: "#be185d", eye: "sparkle", acc: "" },
+      { name: "샴냥", fur: "#fdf2f8", ear: "#9d174d", eye: "wink", acc: "mask" },
+      { name: "왕관마스터냥", fur: "#fff1f2", ear: "#db2777", eye: "sparkle", acc: "crown" }
+    ];
+
+    function getCatFaceSVG(index, size = 44) {
+      const t = CAT_THEMES[index % CAT_THEMES.length];
+      let eyesHtml = "";
+      if (t.eye === "round") {
+        eyesHtml = `
+          <circle cx="23" cy="34" r="3" fill="#500724"/>
+          <circle cx="24" cy="33" r="1" fill="#fff"/>
+          <circle cx="41" cy="34" r="3" fill="#500724"/>
+          <circle cx="42" cy="33" r="1" fill="#fff"/>
+        `;
+      } else if (t.eye === "wink") {
+        eyesHtml = `
+          <path d="M19.5 34 Q23 30 26.5 34" fill="none" stroke="#500724" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="41" cy="34" r="3" fill="#500724"/>
+          <circle cx="42" cy="33" r="1" fill="#fff"/>
+        `;
+      } else if (t.eye === "happy") {
+        eyesHtml = `
+          <path d="M19.5 35 Q23 30.5 26.5 35" fill="none" stroke="#500724" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M37.5 35 Q41 30.5 44.5 35" fill="none" stroke="#500724" stroke-width="2.4" stroke-linecap="round"/>
+        `;
+      } else if (t.eye === "heart") {
+        eyesHtml = `
+          <path d="M23 37 C19 34 19 30.5 21.5 30.5 C22.5 30.5 23 31.5 23 31.5 C23 31.5 23.5 30.5 24.5 30.5 C27 30.5 27 34 23 37 Z" fill="#e11d48"/>
+          <path d="M41 37 C37 34 37 30.5 39.5 30.5 C40.5 30.5 41 31.5 41 31.5 C41 31.5 41.5 30.5 42.5 30.5 C45 30.5 45 34 41 37 Z" fill="#e11d48"/>
+        `;
+      } else {
+        eyesHtml = `
+          <circle cx="23" cy="34" r="3.4" fill="#500724"/>
+          <circle cx="22" cy="32.7" r="1.3" fill="#fff"/>
+          <circle cx="24.2" cy="35" r="0.7" fill="#fff"/>
+          <circle cx="41" cy="34" r="3.4" fill="#500724"/>
+          <circle cx="40" cy="32.7" r="1.3" fill="#fff"/>
+          <circle cx="42.2" cy="35" r="0.7" fill="#fff"/>
+        `;
+      }
+
+      let accHtml = "";
+      if (t.acc === "ribbon") {
+        accHtml = `
+          <polygon points="16,18 11,14 13,21" fill="#ec4899"/>
+          <polygon points="16,18 22,15 19,21" fill="#ec4899"/>
+          <circle cx="16.5" cy="18" r="2" fill="#be185d"/>
+        `;
+      } else if (t.acc === "stripe") {
+        accHtml = `
+          <line x1="29" y1="21" x2="29" y2="26" stroke="#d97706" stroke-width="2" stroke-linecap="round"/>
+          <line x1="32" y1="20" x2="32" y2="27" stroke="#d97706" stroke-width="2" stroke-linecap="round"/>
+          <line x1="35" y1="21" x2="35" y2="26" stroke="#d97706" stroke-width="2" stroke-linecap="round"/>
+        `;
+      } else if (t.acc === "flower") {
+        accHtml = `
+          <circle cx="47" cy="21" r="2.6" fill="#f472b6"/>
+          <circle cx="51" cy="24" r="2.6" fill="#f472b6"/>
+          <circle cx="45" cy="25" r="2.6" fill="#f472b6"/>
+          <circle cx="47.5" cy="23.5" r="1.8" fill="#fde047"/>
+        `;
+      } else if (t.acc === "mask") {
+        accHtml = `<ellipse cx="32" cy="39" rx="11" ry="8" fill="#f9a8d4" opacity="0.45"/>`;
+      } else if (t.acc === "crown") {
+        accHtml = `
+          <polygon points="22,20 24,10 29,16 32,8 35,16 40,10 42,20" fill="#fbbf24" stroke="#d97706" stroke-width="1.3" stroke-linejoin="round"/>
+        `;
+      }
+
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-label="${t.name}">
+          <!-- 귀 -->
+          <polygon points="12,30 11,10 27,21" fill="${t.fur}" stroke="#db2777" stroke-width="2" stroke-linejoin="round"/>
+          <polygon points="52,30 53,10 37,21" fill="${t.fur}" stroke="#db2777" stroke-width="2" stroke-linejoin="round"/>
+          <polygon points="14.5,26 13.8,14 23.5,21" fill="${t.ear}"/>
+          <polygon points="49.5,26 50.2,14 40.5,21" fill="${t.ear}"/>
+          <!-- 얼굴 -->
+          <ellipse cx="32" cy="38" rx="22" ry="18.5" fill="${t.fur}" stroke="#db2777" stroke-width="2"/>
+          ${accHtml}
+          <!-- 볼터치 -->
+          <ellipse cx="17.5" cy="41" rx="4" ry="2.2" fill="#fda4af" opacity="0.85"/>
+          <ellipse cx="46.5" cy="41" rx="4" ry="2.2" fill="#fda4af" opacity="0.85"/>
+          <!-- 눈 -->
+          ${eyesHtml}
+          <!-- 코 & 입 -->
+          <polygon points="32,40 29.3,37 34.7,37" fill="#f43f5e"/>
+          <path d="M27.5 42.5 Q29.8 45.2 32 41.5 Q34.2 45.2 36.5 42.5" fill="none" stroke="#831843" stroke-width="2" stroke-linecap="round"/>
+          <!-- 수염 -->
+          <line x1="7" y1="37" x2="15" y2="38.5" stroke="#be185d" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="7" y1="42" x2="15" y2="41.5" stroke="#be185d" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="57" y1="37" x2="49" y2="38.5" stroke="#be185d" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="57" y1="42" x2="49" y2="41.5" stroke="#be185d" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    // 표지판/글자 사진 방지를 위한 추상어·표지판 단어 -> 글자 없는 자연·사물 장면 매핑
+    const VISUAL_QUERY_MAP = {
+      accept: "handshake greeting",
+      achieve: "mountain summit hiker",
+      admire: "sunset mountain view",
+      admit: "open wooden door",
+      advice: "friends talking coffee",
+      afford: "gold coins stack",
+      afraid: "kitten hiding",
+      agree: "thumbs up nature",
+      allow: "open garden gate",
+      almost: "hourglass sand",
+      announce: "stage microphone",
+      apply: "paintbrush canvas",
+      argue: "chess pieces",
+      article: "ceramic pottery",
+      attention: "owl eyes",
+      attitude: "smiling portrait",
+      available: "empty park bench",
+      average: "pebbles stone",
+      avoid: "umbrella rain",
+      basic: "wooden blocks",
+      behavior: "dog playing park",
+      believe: "starry night sky",
+      benefit: "fresh fruit basket",
+      blame: "pointing finger shadow",
+      cancel: "rainy empty field",
+      careful: "walking stepping stones",
+      certain: "lighthouse ocean",
+      challenge: "rock climbing cliff",
+      chance: "dice rolling",
+      character: "theater mask",
+      charge: "lightning bolt",
+      choice: "fork in forest path",
+      choose: "colorful macaroons",
+      clear: "crystal lake water",
+      clever: "red fox",
+      common: "daisies field",
+      communicate: "two people talking",
+      compare: "two apples",
+      complain: "grumpy cat",
+      complete: "finished jigsaw puzzle",
+      condition: "autumn forest",
+      confident: "eagle soaring",
+      confuse: "green hedge maze",
+      consider: "person looking ocean",
+      contain: "glass jar berries",
+      continue: "long winding road",
+      control: "ship steering wheel",
+      convenient: "bicycle path",
+      conversation: "friends cafe",
+      correct: "archery target",
+      cost: "coins wallet",
+      courage: "lion portrait",
+      create: "pottery wheel",
+      danger: "lightning storm cliff",
+      decide: "compass brass",
+      decrease: "melting ice",
+      delay: "pocket watch",
+      depend: "tree roots",
+      describe: "magnifying glass",
+      desire: "wishing dandelion",
+      detail: "snowflake macro",
+      develop: "sprout green leaf",
+      different: "colorful tulips",
+      difficult: "steep mountain",
+      direction: "compass needle",
+      disappear: "morning fog forest",
+      discover: "telescope stars",
+      discuss: "people sitting circle",
+      divide: "orange slices",
+      effort: "runner track",
+      encourage: "sunrise over sea",
+      energy: "wind turbine",
+      enjoy: "child swinging park",
+      enough: "full glass water",
+      enter: "archway stone garden",
+      equal: "balance scale",
+      escape: "flying bird sky",
+      example: "lighthouse coast",
+      excuse: "broken vase",
+      expect: "cat looking window",
+      experience: "hiking backpack",
+      explain: "teacher pointing sky",
+      express: "violin musician",
+      fact: "diamond crystal",
+      fail: "fallen dominoes",
+      famous: "eiffel tower",
+      favorite: "strawberry ice cream",
+      follow: "ducklings walking",
+      foreign: "hot air balloons",
+      forget: "footprints sand",
+      forgive: "white dove",
+      future: "sunrise horizon",
+      gentle: "sleeping kitten",
+      goal: "soccer ball net",
+      habit: "morning jogging",
+      happen: "rainbow after rain",
+      healthy: "fresh vegetables",
+      helpful: "guide dog",
+      honest: "clear spring water",
+      abandon: "empty desert road",
+      abstract: "oil paint swirl",
+      abundant: "golden wheat field",
+      accelerate: "fast train blur",
+      accurate: "archery bullseye",
+      acquire: "eagle catching fish",
+      adapt: "chameleon branch",
+      adequate: "warm meal bowl",
+      adjust: "camera lens",
+      advocate: "holding hands",
+      affect: "water droplet ripple",
+      allocate: "sliced pie",
+      alter: "caterpillar butterfly",
+      alternative: "two forest paths",
+      ambiguous: "foggy lake",
+      analyze: "microscope lab",
+      anticipate: "cat watching bird",
+      apparent: "clear mountain peak",
+      appreciate: "flower bouquet",
+      approach: "cat walking",
+      appropriate: "tailored suit",
+      aspect: "cut diamond",
+      assess: "jeweler loupe",
+      assume: "clouds sky",
+      attribute: "oak tree acorns",
+      authentic: "handcrafted pottery",
+      aware: "meerkat looking",
+      barrier: "stone wall",
+      bias: "tilted scale",
+      boost: "rocket launch",
+      capable: "cheetah running",
+      capacity: "grand stadium",
+      circumstance: "stormy clouds",
+      clarify: "clear water drop",
+      cognitive: "chess game",
+      coherent: "honeycomb pattern",
+      collaborate: "rowing team",
+      compensate: "brass balance scale",
+      complement: "sunset ocean",
+      complex: "clockwork gears",
+      component: "watch gears",
+      comprehensive: "mountain panorama",
+      compromise: "handshake",
+      concentrate: "archer aiming",
+      concept: "glowing lightbulb",
+      concrete: "concrete bridge",
+      conflict: "rams clashing",
+      conform: "flock of birds",
+      confront: "tiger face",
+      conscious: "meditation sunrise",
+      consequence: "ripple water",
+      conserve: "forest waterfall",
+      consistent: "ocean waves",
+      constitute: "brick wall",
+      contemporary: "modern glass building",
+      context: "forest ecosystem",
+      contradict: "fire and ice",
+      contrast: "black white swan",
+      contribute: "planting tree",
+      controversy: "thunderstorm",
+      conventional: "traditional cottage",
+      convince: "friends talking",
+      crucial: "chess king",
+      decline: "autumn leaves",
+      define: "compass",
+      demonstrate: "chemistry flask",
+      derive: "mountain stream",
+      determine: "compass",
+      diminish: "burning candle",
+      distinguish: "colorful pebbles",
+      distribute: "dandelion seeds",
+      diverse: "colorful flowers",
+      dominate: "tall skyscraper",
+      efficient: "solar panels",
+      eliminate: "sweeping broom",
+      emerge: "butterfly flower",
+      emphasize: "spotlight stage",
+      encounter: "deer in forest",
+      enhance: "dew drop flower",
+      ensure: "brass padlock",
+      essential: "water drop leaf",
+      establish: "stone castle",
+      evaluate: "prism rainbow",
+      evident: "animal tracks snow",
+      evolve: "butterfly wings",
+      exaggerate: "magnifying glass",
+      exclude: "wooden fence",
+      fundamental: "tree roots",
+      generate: "wind turbines",
+      identify: "binoculars",
+      implement: "gardening tools",
+      imply: "tree shadow",
+      inevitable: "hourglass",
+      maintain: "pruning garden",
+      perspective: "mountain valley",
+      phenomenon: "aurora borealis",
+      significant: "giant redwood tree",
+      illustrate: "watercolor brush",
+      impact: "water splash",
+      indicate: "lighthouse beam",
+      individual: "single red tulip",
+      influence: "magnet iron",
+      inherit: "acorn oak",
+      initial: "sprout soil",
+      innovate: "light bulb glowing",
+      insight: "night sky telescope",
+      inspire: "mountain sunrise",
+      instinct: "salmon jumping waterfall",
+      integrate: "puzzle pieces",
+      intense: "volcano lava",
+      interact: "dolphins ocean",
+      interpret: "piano keys",
+      interrupt: "alarm clock",
+      investigate: "magnifying glass leaf",
+      involve: "gears mechanism",
+      isolate: "small island ocean",
+      justify: "balance scale",
+      modify: "clay sculpting",
+      motivate: "mountain climber",
+      neglect: "overgrown garden",
+      negotiate: "handshake",
+      objective: "archery target",
+      oblige: "bowing",
+      observe: "birdwatching",
+      obstacle: "fallen tree path",
+      obtain: "picking apples",
+      obvious: "sunlight clouds",
+      occupy: "cat sleeping sofa",
+      occur: "meteor shower",
+      oppose: "tug of war",
+      overcome: "summit victory",
+      participate: "marathon runners",
+      perceive: "human eye macro",
+      persist: "waterfall cliff",
+      persuade: "friends cafe",
+      potential: "flower bud",
+      predict: "glass ball",
+      preserve: "national park forest",
+      prevent: "umbrella rain",
+      previous: "footprints snow",
+      principle: "compass brass",
+      priority: "golden crown",
+      promote: "watering sprout",
+      propose: "diamond ring",
+      pursue: "cheetah chasing",
+      reluctant: "shy kitten",
+      substantial: "ancient oak tree"
+    };
+
+    const TEXT_BLOCK_KEYWORDS = [
+      "sign", "text", "word", "letter", "book", "cover", "poster", "logo",
+      "diagram", "chart", "graph", "map", "flag", "screenshot", "document",
+      "page", "manuscript", "newspaper", "magazine", "label", "placard",
+      "billboard", "graffiti", "inscription", "plaque", "monument", "grave",
+      "tombstone", "banner", "comic", "cartoon", "stamp", "coin", "banknote",
+      "ticket", "menu", "certificate", "diploma", "license", "calendar",
+      "typography", "calligraphy", "font", "hangul", "korean", "hanja",
+      "kanji", "chinese", "japanese", "cyrillic", "arabic", "alphabet",
+      "blackboard", "whiteboard", "notice", "warning", "traffic_sign",
+      "road_sign", "street_sign", "shop", "storefront", "packaging",
+      "bottle", "album", "cd_", "dvd", "movie", "film", "interface",
+      "website", "wiki", "scan", "pdf", "drawing", "sketch", "illustration",
+      "symbol", "icon", "badge", "emblem", "crest", "coat_of_arms",
+      "표지", "간판", "글자", "한글", "영어", "문서", "책", "신문", "포스터"
+    ];
+
+    const imageCache = {};
+    const photoIndexMap = { study: 0, test: 0 };
+    const photoToken = { study: 0, test: 0 };
+    let blockedPhotoUrls = new Set(JSON.parse(localStorage.getItem("v100_blockedImgs") || "[]"));
+
+    function hasTextLikeMetadata(text) {
+      if (!text) return false;
+      const lower = text.toLowerCase();
+      if (/[가-힣]/.test(text)) return true;
+      return TEXT_BLOCK_KEYWORDS.some(kw => lower.includes(kw));
+    }
+
+    async function fetchCleanWordImages(word) {
+      if (imageCache[word]) {
+        return imageCache[word].filter(u => !blockedPhotoUrls.has(u));
+      }
+
+      const searchQuery = VISUAL_QUERY_MAP[word.toLowerCase()] || word;
+      const negativeTerms = "-sign -text -word -logo -poster -book -cover -diagram -chart -map -flag -screenshot -document -page -newspaper -comic -graffiti -banner -label -hangul -korean -english -alphabet -typography -billboard -plaque -warning -notice";
+      const fullQuery = `${searchQuery} filetype:bitmap ${negativeTerms}`;
+
+      const urls = [];
+      try {
+        const apiUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(fullQuery)}&gsrlimit=14&prop=imageinfo|categories&iiprop=url|mime|size|extmetadata&iiurlwidth=360&cllimit=20&format=json&origin=*`;
+        const res = await fetch(apiUrl);
+        if (res.ok) {
+          const data = await res.json();
+          if (data.query && data.query.pages) {
+            const pages = Object.values(data.query.pages).sort((a, b) => (a.index || 99) - (b.index || 99));
+            for (const p of pages) {
+              const info = p.imageinfo && p.imageinfo[0];
+              if (!info) continue;
+              if (info.mime !== "image/jpeg") continue;
+              if (info.width && info.height) {
+                const ratio = info.width / info.height;
+                if (ratio < 0.6 || ratio > 2.1) continue;
+              }
+
+              const meta = info.extmetadata || {};
+              const rawDesc = (meta.ImageDescription && meta.ImageDescription.value || "").replace(/<[^>]+>/g, " ");
+              const objName = (meta.ObjectName && meta.ObjectName.value || "");
+              const metaCats = (meta.Categories && meta.Categories.value || "");
+              const pageCats = (p.categories || []).map(c => c.title).join(" ");
+              const combinedText = `${p.title || ""} ${objName} ${rawDesc} ${metaCats} ${pageCats}`;
+
+              if (hasTextLikeMetadata(combinedText)) continue;
+
+              const src = info.thumburl || info.url;
+              if (src && !blockedPhotoUrls.has(src) && !urls.includes(src)) {
+                urls.push(src);
+              }
+            }
+          }
+        }
+      } catch (e) {}
+
+      imageCache[word] = urls;
+      return urls;
+    }
+
+    async function loadWordPhoto(target, word) {
+      const frame = document.getElementById(`${target}-photo-frame`);
+      if (!frame) return;
+
+      const myToken = ++photoToken[target];
+      photoIndexMap[target] = 0;
+      frame.innerHTML = `<div class="photo-placeholder">🌸 글자 없는 사진<br>찾는 중...</div>`;
+
+      await fetchCleanWordImages(word);
+      if (photoToken[target] !== myToken) return;
+
+      renderPhotoFromCache(target, word);
+    }
+
+    function renderPhotoFromCache(target, word) {
+      const frame = document.getElementById(`${target}-photo-frame`);
+      const urls = (imageCache[word] || []).filter(u => !blockedPhotoUrls.has(u));
+      if (urls.length === 0) {
+        frame.innerHTML = `<div class="photo-placeholder">🐾<br>글자 없는 관련 사진이<br>없습니다</div>`;
+        return;
+      }
+
+      const idx = photoIndexMap[target] % urls.length;
+      const img = document.createElement("img");
+      img.src = urls[idx];
+      img.alt = "단어 관련 사진";
+      img.dataset.url = urls[idx];
+      img.referrerPolicy = "no-referrer";
+      img.onerror = () => {
+        blockedPhotoUrls.add(urls[idx]);
+        renderPhotoFromCache(target, word);
+      };
+
+      frame.innerHTML = "";
+      frame.appendChild(img);
+    }
+
+    function cyclePhoto(target) {
+      const word = target === "study"
+        ? (activeDeck[studyIndex] && activeDeck[studyIndex].word)
+        : (testQueue[testIndex] && testQueue[testIndex].word);
+      if (!word) return;
+      const urls = (imageCache[word] || []).filter(u => !blockedPhotoUrls.has(u));
+      if (urls.length <= 1) return;
+      photoIndexMap[target] = (photoIndexMap[target] + 1) % urls.length;
+      renderPhotoFromCache(target, word);
+    }
+
+    function blacklistCurrentPhoto(target) {
+      const frame = document.getElementById(`${target}-photo-frame`);
+      const img = frame && frame.querySelector("img");
+      if (!img || !img.dataset.url) return;
+
+      const word = target === "study"
+        ? (activeDeck[studyIndex] && activeDeck[studyIndex].word)
+        : (testQueue[testIndex] && testQueue[testIndex].word);
+      if (!word) return;
+
+      blockedPhotoUrls.add(img.dataset.url);
+      localStorage.setItem("v100_blockedImgs", JSON.stringify([...blockedPhotoUrls]));
+      renderPhotoFromCache(target, word);
+    }
+
+    function toggleTestPhotoVisibility() {
+      const checked = document.getElementById("toggle-test-photo").checked;
+      document.getElementById("test-photo-wrap").classList.toggle("hidden", !checked);
+    }
+
+    // 중학 기초·필수 150단어
+    const BASE_MID_POOL = [
+      ["ability",["능력","재능"],"She has the ability to lead.","그녀는 이끌 능력이 있다.","중학"],
+      ["accept",["받아들이다","수락하다"],"Please accept my apology.","제 사과를 받아주세요.","중학"],
+      ["accident",["사고","우연"],"He was hurt in a car accident.","그는 교통사고로 다쳤다.","중학"],
+      ["achieve",["성취하다","이루다"],"You can achieve your goal.","너는 목표를 성취할 수 있다.","중학"],
+      ["active",["활동적인","적극적인"],"Stay active every day.","매일 활동적으로 지내라.","중학"],
+      ["admire",["존경하다","감탄하다"],"I admire her courage.","나는 그녀의 용기를 존경한다.","중학"],
+      ["admit",["인정하다","허가하다"],"He admitted his mistake.","그는 자신의 실수를 인정했다.","중학"],
+      ["advice",["조언","충고"],"Thanks for your good advice.","좋은 조언 고맙습니다.","중학"],
+      ["afford",["여유가 있다","감당하다"],"I cannot afford a new car.","나는 새 차를 살 여유가 없다.","중학"],
+      ["afraid",["두려워하는","무서워하는"],"Do not be afraid to fail.","실패를 두려워하지 마라.","중학"],
+      ["agree",["동의하다","찬성하다"],"I totally agree with you.","전적으로 당신 말에 동의합니다.","중학"],
+      ["allow",["허락하다","허용하다"],"Pets are not allowed here.","이곳은 반려동물이 허용되지 않는다.","중학"],
+      ["almost",["거의"],"Dinner is almost ready.","저녁이 거의 준비되었다.","중학"],
+      ["alone",["혼자인","홀로"],"She lives alone in Seoul.","그녀는 서울에 혼자 산다.","중학"],
+      ["amount",["양","총액"],"Drink a small amount of water.","물을 소량만 마셔라.","중학"],
+      ["ancient",["고대의","옛날의"],"We studied ancient history.","우리는 고대사를 공부했다.","중학"],
+      ["angry",["화난"],"Why are you so angry?","왜 그렇게 화가 났니?","중학"],
+      ["announce",["발표하다","알리다"],"They will announce the winner.","그들이 우승자를 발표할 것이다.","중학"],
+      ["appear",["나타나다","보이다"],"A rainbow appeared in the sky.","하늘에 무지개가 나타났다.","중학"],
+      ["apply",["지원하다","적용하다"],"I applied for the job.","나는 그 일자리에 지원했다.","중학"],
+      ["argue",["논쟁하다","주장하다"],"Do not argue over small things.","사소한 일로 논쟁하지 마라.","중학"],
+      ["arrange",["정리하다","준비하다"],"Please arrange the chairs.","의자들을 정리해 주세요.","중학"],
+      ["arrive",["도착하다"],"The train will arrive soon.","기차가 곧 도착할 것이다.","중학"],
+      ["article",["기사","물품"],"I read an interesting article.","나는 흥미로운 기사를 읽었다.","중학"],
+      ["attention",["주의","관심"],"Pay attention to the teacher.","선생님께 주의를 기울여라.","중학"],
+      ["attitude",["태도","자세"],"Keep a positive attitude.","긍정적인 태도를 유지해라.","중학"],
+      ["attract",["끌어들이다","매료하다"],"Flowers attract many bees.","꽃은 많은 벌을 끌어들인다.","중학"],
+      ["audience",["청중","관객"],"The audience clapped loudly.","관객들이 크게 박수를 쳤다.","중학"],
+      ["available",["이용 가능한","시간이 있는"],"Is this seat available?","이 자리 비어 있나요?","중학"],
+      ["average",["평균","보통의"],"The average score was 80.","평균 점수는 80점이었다.","중학"],
+      ["avoid",["피하다","막다"],"Avoid eating late at night.","밤늦게 먹는 것을 피해라.","중학"],
+      ["balance",["균형","조화"],"Keep your balance on the ice.","얼음 위에서 균형을 잡아라.","중학"],
+      ["basic",["기초적인","기본적인"],"Learn the basic rules first.","먼저 기본 규칙을 배워라.","중학"],
+      ["behavior",["행동","태도"],"His behavior surprised us.","그의 행동은 우리를 놀라게 했다.","중학"],
+      ["believe",["믿다"],"I believe in your talent.","나는 너의 재능을 믿는다.","중학"],
+      ["belong",["속하다"],"This book belongs to me.","이 책은 내 것이다.","중학"],
+      ["benefit",["이익","혜택"],"Exercise brings many benefits.","운동은 많은 혜택을 준다.","중학"],
+      ["blame",["비난하다","탓하다"],"Do not blame others.","남을 탓하지 마라.","중학"],
+      ["borrow",["빌리다"],"Can I borrow your pen?","펜 좀 빌릴 수 있을까요?","중학"],
+      ["brave",["용감한"],"The brave firefighter saved them.","용감한 소방관이 그들을 구했다.","중학"],
+      ["breath",["숨","호흡"],"Take a deep breath now.","지금 깊게 숨을 들이마셔라.","중학"],
+      ["bright",["밝은","똑똑한"],"The future looks very bright.","미래가 매우 밝아 보인다.","중학"],
+      ["calm",["침착한","고요한"],"Stay calm in an emergency.","비상시에는 침착함을 유지해라.","중학"],
+      ["cancel",["취소하다"],"We had to cancel the trip.","우리는 여행을 취소해야 했다.","중학"],
+      ["careful",["조심스러운","신중한"],"Be careful on the wet floor.","젖은 바닥에서 조심해라.","중학"],
+      ["carry",["나르다","들고 가다"],"Help me carry this heavy box.","이 무거운 상자 나르는 걸 도와줘.","중학"],
+      ["cause",["원인","일으키다"],"Smoking can cause disease.","흡연은 질병을 일으킬 수 있다.","중학"],
+      ["celebrate",["축하하다","기념하다"],"Let us celebrate your birthday.","너의 생일을 축하하자.","중학"],
+      ["certain",["확실한","특정한"],"I am certain about the answer.","나는 그 답을 확신한다.","중학"],
+      ["challenge",["도전","난제"],"Life is full of challenges.","인생은 도전으로 가득하다.","중학"],
+      ["chance",["기회","가능성"],"Give me one more chance.","내게 한 번만 더 기회를 줘.","중학"],
+      ["character",["성격","등장인물"],"He has a kind character.","그는 친절한 성격을 가졌다.","중학"],
+      ["charge",["요금","청구하다","충전하다"],"Charge your phone before leaving.","출발 전에 휴대폰을 충전해라.","중학"],
+      ["cheap",["값싼","저렴한"],"These apples are very cheap.","이 사과들은 매우 싸다.","중학"],
+      ["choice",["선택"],"You made a wise choice.","너는 현명한 선택을 했다.","중학"],
+      ["choose",["선택하다","고르다"],"Choose the color you like.","네가 좋아하는 색을 골라라.","중학"],
+      ["citizen",["시민","국민"],"Every citizen has rights.","모든 시민은 권리를 가진다.","중학"],
+      ["clear",["분명한","맑은"],"Her explanation was very clear.","그녀의 설명은 매우 분명했다.","중학"],
+      ["clever",["영리한","똑똑한"],"That is a clever idea.","그것은 영리한 생각이다.","중학"],
+      ["collect",["모으다","수집하다"],"He likes to collect stamps.","그는 우표 모으는 것을 좋아한다.","중학"],
+      ["comfortable",["편안한"],"This sofa is so comfortable.","이 소파는 정말 편안하다.","중학"],
+      ["common",["흔한","공통의"],"Colds are common in winter.","감기는 겨울에 흔하다.","중학"],
+      ["communicate",["의사소통하다"],"We communicate by email.","우리는 이메일로 소통한다.","중학"],
+      ["compare",["비교하다"],"Compare the two pictures.","두 그림을 비교해 보아라.","중학"],
+      ["complain",["불평하다"],"Stop complaining about the weather.","날씨에 대해 불평 좀 그만해라.","중학"],
+      ["complete",["완전한","완료하다"],"We completed the project.","우리는 프로젝트를 완료했다.","중학"],
+      ["condition",["상태","조건"],"The car is in good condition.","그 차는 상태가 좋다.","중학"],
+      ["confident",["자신감 있는"],"Feel confident about yourself.","스스로에 대해 자신감을 가져라.","중학"],
+      ["confuse",["혼란스럽게 하다"],"The sign confused the drivers.","그 표지판이 운전자들을 헷갈리게 했다.","중학"],
+      ["connect",["연결하다"],"Connect the cable to the TV.","케이블을 TV에 연결해라.","중학"],
+      ["consider",["고려하다","생각하다"],"Consider all your options.","모든 선택지를 고려해 보아라.","중학"],
+      ["contain",["포함하다","들어 있다"],"This drink contains sugar.","이 음료에는 설탕이 들어 있다.","중학"],
+      ["continue",["계속하다"],"The rain continued all day.","비가 하루 종일 계속되었다.","중학"],
+      ["control",["통제하다","조절하다"],"Control your anger.","화내는 것을 조절해라.","중학"],
+      ["convenient",["편리한"],"Online shopping is convenient.","온라인 쇼핑은 편리하다.","중학"],
+      ["conversation",["대화"],"We had a long conversation.","우리는 긴 대화를 나누었다.","중학"],
+      ["correct",["올바른","고치다"],"Check the correct answer.","올바른 답을 확인해라.","중학"],
+      ["cost",["비용","값이 들다"],"How much does it cost?","그것의 비용이 얼마인가요?","중학"],
+      ["courage",["용기"],"It takes courage to speak up.","목소리를 내는 데는 용기가 필요하다.","중학"],
+      ["create",["만들다","창조하다"],"Artists create beautiful works.","예술가들은 아름다운 작품을 만든다.","중학"],
+      ["crowd",["군중","사람들"],"A huge crowd gathered outside.","큰 군중이 밖에 모였다.","중학"],
+      ["culture",["문화"],"Learn about Korean culture.","한국 문화에 대해 배워라.","중학"],
+      ["curious",["궁금한","호기심 많은"],"Children are very curious.","아이들은 호기심이 매우 많다.","중학"],
+      ["custom",["관습","풍습"],"Every country has its own custom.","모든 나라에는 고유의 관습이 있다.","중학"],
+      ["damage",["손상","피해"],"The storm caused heavy damage.","폭풍이 큰 피해를 입혔다.","중학"],
+      ["danger",["위험"],"The signs warn of danger.","표지판이 위험을 경고한다.","중학"],
+      ["decide",["결정하다"],"I decided to study harder.","나는 더 열심히 공부하기로 결정했다.","중학"],
+      ["decrease",["줄어들다","감소하다"],"Sales began to decrease.","매출이 줄어들기 시작했다.","중학"],
+      ["deep",["깊은"],"The lake is very deep.","그 호수는 매우 깊다.","중학"],
+      ["degree",["정도","학위"],"She earned a college degree.","그녀는 대학 학위를 땄다.","중학"],
+      ["delay",["미루다","지연"],"The flight was delayed by fog.","비행기가 안개로 지연되었다.","중학"],
+      ["delicious",["맛있는"],"This pasta tastes delicious.","이 파스타는 맛있다.","중학"],
+      ["deliver",["배달하다","전달하다"],"They deliver food in 30 minutes.","그들은 30분 안에 음식을 배달한다.","중학"],
+      ["depend",["의존하다","달려 있다"],"Success depends on effort.","성공은 노력에 달려 있다.","중학"],
+      ["describe",["묘사하다","설명하다"],"Describe what you saw.","네가 본 것을 설명해라.","중학"],
+      ["design",["설계하다","디자인"],"Who designed this building?","누가 이 건물을 설계했니?","중학"],
+      ["desire",["바라다","욕구"],"Everyone has a desire to learn.","누구나 배우고자 하는 욕구가 있다.","중학"],
+      ["destroy",["파괴하다"],"Fire can destroy a forest.","불은 숲을 파괴할 수 있다.","중학"],
+      ["detail",["세부 사항"],"Tell me every detail.","모든 세부 사항을 말해줘.","중학"],
+      ["develop",["개발하다","발전하다"],"Reading develops your mind.","독서는 마음을 발전시킨다.","중학"],
+      ["different",["다른"],"We have different hobbies.","우리는 취미가 다르다.","중학"],
+      ["difficult",["어려운"],"This math problem is difficult.","이 수학 문제는 어렵다.","중학"],
+      ["direction",["방향","지시"],"Follow the sign in that direction.","저 방향의 표지판을 따라가라.","중학"],
+      ["disappear",["사라지다"],"The clouds began to disappear.","구름이 사라지기 시작했다.","중학"],
+      ["discover",["발견하다"],"They discovered a hidden cave.","그들은 숨겨진 동굴을 발견했다.","중학"],
+      ["discuss",["토론하다","의논하다"],"Let us discuss the plan today.","오늘 그 계획을 논의하자.","중학"],
+      ["disease",["질병","병"],"Wash hands to prevent disease.","질병을 예방하려면 손을 씻어라.","중학"],
+      ["divide",["나누다","분할하다"],"Divide the cake into six pieces.","케이크를 여섯 조각으로 나누어라.","중학"],
+      ["effort",["노력"],"Success takes steady effort.","성공에는 꾸준한 노력이 필요하다.","중학"],
+      ["empty",["빈","비어 있는"],"The glass is completely empty.","유리잔이 완전히 비어 있다.","중학"],
+      ["encourage",["격려하다","권장하다"],"Parents encourage their children.","부모님은 자녀를 격려한다.","중학"],
+      ["energy",["에너지","힘"],"The sun gives us clean energy.","태양은 우리에게 깨끗한 에너지를 준다.","중학"],
+      ["enjoy",["즐기다"],"Did you enjoy the concert?","콘서트 즐기셨나요?","중학"],
+      ["enough",["충분한"],"Do we have enough time?","우리에게 충분한 시간이 있나요?","중학"],
+      ["enter",["들어가다","입력하다"],"Knock before you enter the room.","방에 들어가기 전에 노크해라.","중학"],
+      ["environment",["환경"],"Protect our natural environment.","우리의 자연 환경을 보호하자.","중학"],
+      ["equal",["동등한","같은"],"All people are born equal.","모든 사람은 평등하게 태어난다.","중학"],
+      ["escape",["탈출하다","벗어나다"],"The bird escaped from the cage.","새가 새장에서 탈출했다.","중학"],
+      ["event",["사건","행사"],"The sports event starts at noon.","스포츠 행사는 정오에 시작한다.","중학"],
+      ["example",["예시","본보기"],"Give me a simple example.","간단한 예시를 하나 들어줘.","중학"],
+      ["excellent",["훌륭한","뛰어난"],"You did an excellent job.","너는 정말 훌륭하게 해냈다.","중학"],
+      ["exchange",["교환하다"],"We exchanged phone numbers.","우리는 전화번호를 교환했다.","중학"],
+      ["exciting",["신나는","흥미진진한"],"That was an exciting game.","정말 흥미진진한 경기였다.","중학"],
+      ["excuse",["변명","용서하다"],"Do not make a weak excuse.","약한 변명 좀 하지 마라.","중학"],
+      ["exercise",["운동","연습하다"],"Exercise three times a week.","일주일에 세 번 운동해라.","중학"],
+      ["expect",["기대하다","예상하다"],"I expect good news tomorrow.","내일 좋은 소식을 기대한다.","중학"],
+      ["expensive",["비싼"],"That watch is too expensive.","저 시계는 너무 비싸다.","중학"],
+      ["experience",["경험","체험"],"Travel gives rich experience.","여행은 풍부한 경험을 준다.","중학"],
+      ["explain",["설명하다"],"Can you explain this word?","이 단어 설명해 줄 수 있니?","중학"],
+      ["express",["표현하다","급행의"],"Express your feelings honestly.","감정을 솔직하게 표현해라.","중학"],
+      ["fact",["사실"],"Check if the story is a fact.","그 이야기가 사실인지 확인해라.","중학"],
+      ["fail",["실패하다"],"Never quit even if you fail.","실패하더라도 절대 그만두지 마라.","중학"],
+      ["famous",["유명한"],"This town is famous for apples.","이 마을은 사과로 유명하다.","중학"],
+      ["favorite",["가장 좋아하는"],"Pizza is my favorite food.","피자는 내가 가장 좋아하는 음식이다.","중학"],
+      ["festival",["축제"],"We went to the music festival.","우리는 음악 축제에 갔다.","중학"],
+      ["follow",["따르다","따라가다"],"Follow the safety rules.","안전 규칙을 따라라.","중학"],
+      ["foreign",["외국의"],"She speaks two foreign languages.","그녀는 두 개의 외국어를 구사한다.","중학"],
+      ["forget",["잊다"],"Do not forget your umbrella.","우산 챙기는 걸 잊지 마라.","중학"],
+      ["forgive",["용서하다"],"Please forgive my late reply.","답장이 늦은 것을 용서해 주세요.","중학"],
+      ["freeze",["얼다","얼리다"],"Water freezes at zero degrees.","물은 0도에서 언다.","중학"],
+      ["friendly",["친절한","다정한"],"Our neighbors are very friendly.","우리 이웃들은 매우 친절하다.","중학"],
+      ["future",["미래"],"Plan ahead for your future.","미래를 위해 미리 계획해라.","중학"],
+      ["gather",["모이다","모으다"],"Students gathered in the hall.","학생들이 강당에 모였다.","중학"],
+      ["gentle",["온화한","부드러운"],"A gentle breeze blew today.","오늘 부드러운 산들바람이 불었다.","중학"],
+      ["goal",["목표","골"],"Set a clear study goal.","분명한 학습 목표를 세워라.","중학"],
+      ["habit",["습관"],"Reading daily is a good habit.","매일 독서하는 것은 좋은 습관이다.","중학"],
+      ["happen",["일어나다","발생하다"],"What happened yesterday?","어제 무슨 일이 일어났니?","중학"],
+      ["healthy",["건강한"],"Eat fresh food to stay healthy.","건강을 유지하려면 신선한 음식을 먹어라.","중학"],
+      ["helpful",["도움이 되는"],"Your map was very helpful.","네 지도가 매우 도움이 되었다.","중학"],
+      ["honest",["정직한"],"Always be honest with friends.","친구들에게 항상 정직해라.","중학"]
+    ];
+
+    // 고1~고3 모의고사 기출 150단어
+    const BASE_HIGH_POOL = [
+      ["abandon",["버리다","포기하다"],"Never abandon your dreams.","절대 꿈을 포기하지 마라.","고등"],
+      ["abstract",["추상적인"],"Art often expresses abstract ideas.","예술은 종종 추상적인 개념을 표현한다.","고등"],
+      ["abundant",["풍부한"],"The region has abundant water.","그 지역은 물이 풍부하다.","고등"],
+      ["accelerate",["가속화하다"],"Technology accelerates social change.","기술은 사회 변화를 가속화한다.","고등"],
+      ["accomplish",["성취하다","완수하다"],"We accomplished our mission.","우리는 임무를 완수했다.","고등"],
+      ["accumulate",["축적하다","모으다"],"Dust accumulates on unused books.","쓰지 않는 책에는 먼지가 쌓인다.","고등"],
+      ["accurate",["정확한"],"Provide accurate data in your report.","보고서에 정확한 자료를 제시해라.","고등"],
+      ["acquire",["습득하다","얻다"],"Children acquire language naturally.","아이들은 언어를 자연스럽게 습득한다.","고등"],
+      ["adapt",["적응하다","각색하다"],"Animals adapt to their environment.","동물은 환경에 적응한다.","고등"],
+      ["adequate",["적절한","충분한"],"Make sure you get adequate sleep.","충분한 수면을 취하도록 해라.","고등"],
+      ["adjust",["조정하다","적응하다"],"Adjust the volume to your liking.","취향에 맞게 음량을 조절해라.","고등"],
+      ["advocate",["옹호하다","지지하다"],"She advocates equal rights for all.","그녀는 모두를 위한 평등권을 옹호한다.","고등"],
+      ["affect",["영향을 미치다"],"Stress can affect physical health.","스트레스는 신체 건강에 영향을 미친다.","고등"],
+      ["allocate",["할당하다","배분하다"],"Allocate enough time for review.","복습을 위해 충분한 시간을 배분해라.","고등"],
+      ["alter",["바꾸다","변경하다"],"We cannot alter the past.","우리는 과거를 바꿀 수 없다.","고등"],
+      ["alternative",["대안","대체의"],"Solar power is a clean alternative.","태양광은 깨끗한 대안이다.","고등"],
+      ["ambiguous",["모호한","애매한"],"His ambiguous answer puzzled us.","그의 모호한 대답이 우리를 어리둥절하게 했다.","고등"],
+      ["analyze",["분석하다"],"Scientists analyze the test results.","과학자들은 실험 결과를 분석한다.","고등"],
+      ["anticipate",["예상하다","기대하다"],"We anticipate heavy traffic today.","오늘 심한 교통 체증이 예상된다.","고등"],
+      ["apparent",["분명한","명백한"],"It became apparent that he lied.","그가 거짓말을 했다는 것이 명백해졌다.","고등"],
+      ["appreciate",["감사하다","감상하다","인정하다"],"I truly appreciate your help.","당신의 도움에 진심으로 감사합니다.","고등"],
+      ["approach",["접근하다","접근법"],"Try a new approach to the problem.","문제에 새로운 접근법을 시도해 봐라.","고등"],
+      ["appropriate",["적절한","알맞은"],"Wear appropriate clothes for hiking.","등산에 적절한 옷을 입어라.","고등"],
+      ["aspect",["측면","양상"],"Consider every aspect of the plan.","계획의 모든 측면을 고려해라.","고등"],
+      ["assess",["평가하다"],"Teachers assess student progress.","교사는 학생의 진도를 평가한다.","고등"],
+      ["assume",["가정하다","추정하다"],"Do not assume without evidence.","근거 없이 추정하지 마라.","고등"],
+      ["attribute",["탓으로 돌리다","속성"],"He attributes success to hard work.","그는 성공을 노력 덕분으로 돌린다.","고등"],
+      ["authentic",["진짜의","진정한"],"This is an authentic document.","이것은 진짜 문서이다.","고등"],
+      ["aware",["알고 있는","인식하는"],"Be aware of the risks involved.","관련된 위험을 인식해라.","고등"],
+      ["barrier",["장벽","장애물"],"Language can be a cultural barrier.","언어는 문화적 장벽이 될 수 있다.","고등"],
+      ["bias",["편견","선입견"],"Avoid personal bias in news.","뉴스에서 개인적 편견을 피해라.","고등"],
+      ["boost",["북돋우다","증진하다"],"Praise can boost confidence.","칭찬은 자신감을 북돋울 수 있다.","고등"],
+      ["capable",["할 수 있는","유능한"],"She is capable of great things.","그녀는 큰일을 해낼 능력이 있다.","고등"],
+      ["capacity",["수용력","능력"],"The hall is at full capacity.","강당이 정원 가득 찼다.","고등"],
+      ["circumstance",["상황","환경"],"Under no circumstance give up.","어떤 상황에서도 포기하지 마라.","고등"],
+      ["clarify",["명확히 하다"],"Please clarify your main point.","핵심 요점을 명확히 해 주세요.","고등"],
+      ["cognitive",["인지의","인식의"],"Games can improve cognitive skills.","게임은 인지 능력을 향상시킬 수 있다.","고등"],
+      ["coherent",["일관성 있는","조리 있는"],"Write a coherent paragraph.","일관성 있는 문단을 작성해라.","고등"],
+      ["collaborate",["협력하다"],"Teams collaborate on the design.","팀들이 디자인을 위해 협력한다.","고등"],
+      ["collapse",["붕괴하다","무너지다"],"The old bridge nearly collapsed.","낡은 다리가 거의 무너질 뻔했다.","고등"],
+      ["compensate",["보상하다","보완하다"],"Practice compensates for low skill.","연습은 부족한 실력을 보완한다.","고등"],
+      ["complement",["보완하다","보충"],"Music complements the movie scene.","음악이 영화 장면을 보완해 준다.","고등"],
+      ["complex",["복잡한"],"The human brain is very complex.","인간의 뇌는 매우 복잡하다.","고등"],
+      ["component",["구성 요소","부품"],"Trust is a key component of love.","신뢰는 사랑의 핵심 구성 요소다.","고등"],
+      ["comprehensive",["포괄적인","종합적인"],"Take a comprehensive view of it.","그것을 포괄적인 시각으로 봐라.","고등"],
+      ["compromise",["타협하다","절충하다"],"Both sides agreed to compromise.","양측이 타협하기로 합의했다.","고등"],
+      ["concentrate",["집중하다"],"Turn off TV to concentrate better.","더 잘 집중하려면 TV를 꺼라.","고등"],
+      ["concept",["개념"],"Explain the basic concept clearly.","기본 개념을 명확히 설명해라.","고등"],
+      ["concrete",["구체적인"],"Give me a concrete example.","구체적인 예시를 들어줘.","고등"],
+      ["conflict",["갈등","충돌하다"],"Resolve the conflict peacefully.","갈등을 평화롭게 해결해라.","고등"],
+      ["conform",["따르다","순응하다"],"Students must conform to rules.","학생들은 규칙을 따라야 한다.","고등"],
+      ["confront",["직면하다","맞서다"],"We must confront the crisis.","우리는 위기에 맞서야 한다.","고등"],
+      ["conscious",["의식하는","자각하는"],"He was conscious of the mistake.","그는 그 실수를 의식하고 있었다.","고등"],
+      ["consequence",["결과","중요성"],"Think about the consequence first.","먼저 결과에 대해 생각해 봐라.","고등"],
+      ["conserve",["보존하다","아끼다"],"We must conserve natural energy.","우리는 천연 에너지를 아껴야 한다.","고등"],
+      ["consistent",["일관된","변함없는"],"Be consistent in your efforts.","노력에 있어 일관성을 유지해라.","고등"],
+      ["constitute",["구성하다","이루다"],"Twelve months constitute a year.","열두 달이 1년을 구성한다.","고등"],
+      ["contemporary",["현대의","동시대의"],"Contemporary art is diverse.","현대 미술은 다양하다.","고등"],
+      ["context",["맥락","문맥"],"Guess the meaning from context.","문맥에서 의미를 추측해라.","고등"],
+      ["contradict",["모순되다","반박하다"],"His actions contradict his words.","그의 행동은 말과 모순된다.","고등"],
+      ["contrast",["대조","대비하다"],"Contrast urban and rural life.","도시 생활과 시골 생활을 대비해라.","고등"],
+      ["contribute",["기여하다","공헌하다"],"Volunteers contribute to society.","자원봉사자들은 사회에 공헌한다.","고등"],
+      ["controversy",["논란","논쟁"],"The policy caused controversy.","그 정책은 논란을 불러일으켰다.","고등"],
+      ["conventional",["전통적인","관습적인"],"Challenge conventional wisdom.","기존의 통념에 도전해라.","고등"],
+      ["convince",["설득하다","납득시키다"],"The data convinced the judges.","그 자료가 심사위원들을 납득시켰다.","고등"],
+      ["crucial",["결정적인","중대한"],"Timing is crucial in sports.","스포츠에서는 타이밍이 결정적이다.","고등"],
+      ["decline",["감소하다","거절하다"],"He politely declined the offer.","그는 제안을 정중히 거절했다.","고등"],
+      ["define",["정의하다","규정하다"],"How do you define happiness?","행복을 어떻게 정의하나요?","고등"],
+      ["demonstrate",["증명하다","보여주다"],"The test demonstrated its safety.","그 실험은 안전성을 증명했다.","고등"],
+      ["derive",["유래하다","얻다"],"Many words derive from Latin.","많은 단어가 라틴어에서 유래한다.","고등"],
+      ["determine",["결정하다","밝혀내다"],"Effort determines your future.","노력이 너의 미래를 결정한다.","고등"],
+      ["diminish",["줄어들다","약화시키다"],"The pain slowly diminished.","통증이 서서히 줄어들었다.","고등"],
+      ["distinguish",["구별하다","구분하다"],"Learn to distinguish fact from opinion.","사실과 의견을 구별하는 법을 배워라.","고등"],
+      ["distribute",["분배하다","배포하다"],"Volunteers distributed food boxes.","봉사자들이 식량 상자를 배분했다.","고등"],
+      ["diverse",["다양한"],"The city has a diverse population.","그 도시는 다양한 인구를 가지고 있다.","고등"],
+      ["dominate",["지배하다","우세하다"],"One company dominated the market.","한 회사가 시장을 지배했다.","고등"],
+      ["efficient",["효율적인"],"LED bulbs are energy efficient.","LED 전구는 에너지 효율이 높다.","고등"],
+      ["eliminate",["제거하다","없애다"],"We need to eliminate waste.","우리는 낭비를 없애야 한다.","고등"],
+      ["emerge",["나타나다","드러나다"],"New trends emerge every year.","매년 새로운 유행이 나타난다.","고등"],
+      ["emphasize",["강조하다"],"The teacher emphasized teamwork.","선생님은 협동심을 강조했다.","고등"],
+      ["encounter",["마주치다","직면하다"],"We encountered an unexpected issue.","우리는 예상치 못한 문제에 부딪혔다.","고등"],
+      ["enhance",["향상시키다","높이다"],"Good sleep enhances memory.","숙면은 기억력을 향상시킨다.","고등"],
+      ["ensure",["보장하다","확실히 하다"],"Check twice to ensure accuracy.","정확성을 보장하려면 두 번 확인해라.","고등"],
+      ["essential",["필수적인","본질적인"],"Water is essential for survival.","물은 생존에 필수적이다.","고등"],
+      ["establish",["설립하다","확립하다"],"They established a new school.","그들은 새 학교를 설립했다.","고등"],
+      ["evaluate",["평가하다"],"Evaluate the results carefully.","결과를 신중하게 평가해라.","고등"],
+      ["evident",["명백한","분명한"],"Her joy was evident to all.","그녀의 기쁨은 모두에게 명백했다.","고등"],
+      ["evolve",["진화하다","발전하다"],"Languages evolve over time.","언어는 시간이 흐르며 진화한다.","고등"],
+      ["exaggerate",["과장하다"],"Do not exaggerate the story.","이야기를 과장하지 마라.","고등"],
+      ["exclude",["제외하다","배제하다"],"Do not exclude anyone from the group.","모임에서 누구도 배제하지 마라.","고등"],
+      ["fundamental",["근본적인","기본적인"],"Trust is a fundamental value.","신뢰는 근본적인 가치다.","고등"],
+      ["generate",["생성하다","발생시키다"],"Wind turbines generate electricity.","풍력 터빈은 전기를 생산한다.","고등"],
+      ["identify",["식별하다","확인하다"],"Identify the cause of the error.","오류의 원인을 찾아내라.","고등"],
+      ["implement",["실행하다","시행하다"],"They implemented the new plan.","그들은 새 계획을 시행했다.","고등"],
+      ["imply",["암시하다","의미하다"],"What does his silence imply?","그의 침묵은 무엇을 암시하는가?","고등"],
+      ["inevitable",["피할 수 없는","불가피한"],"Change is inevitable in life.","변화는 삶에서 피할 수 없는 것이다.","고등"],
+      ["maintain",["유지하다","주장하다"],"Maintain a clean study space.","깨끗한 공부 공간을 유지해라.","고등"],
+      ["perspective",["관점","시각"],"Look at it from a fresh perspective.","새로운 관점에서 그것을 바라보아라.","고등"],
+      ["phenomenon",["현상"],"Aurora is a natural phenomenon.","오로라는 자연 현상이다.","고등"],
+      ["significant",["중요한","상당한"],"There was a significant improvement.","상당한 발전이 있었다.","고등"],
+      ["illustrate",["설명하다","예증하다"],"Charts illustrate the sales trend.","차트가 매출 추세를 보여준다.","고등"],
+      ["impact",["영향","충격"],"Social media has a huge impact.","소셜 미디어는 큰 영향을 미친다.","고등"],
+      ["indicate",["나타내다","가리키다"],"Dark clouds indicate coming rain.","먹구름은 비가 올 것을 나타낸다.","고등"],
+      ["individual",["개인의","개인"],"Respect each individual choice.","개인의 선택을 각각 존중해라.","고등"],
+      ["influence",["영향","영향을 미치다"],"Friends influence our habits.","친구는 우리의 습관에 영향을 미친다.","고등"],
+      ["inherit",["물려받다","상속하다"],"He inherited musical talent.","그는 음악적 재능을 물려받았다.","고등"],
+      ["initial",["처음의","초기의"],"The initial stage is important.","초기 단계가 중요하다.","고등"],
+      ["innovate",["혁신하다"],"Companies must innovate to survive.","기업은 살아남기 위해 혁신해야 한다.","고등"],
+      ["insight",["통찰력"],"The book offers deep insight.","그 책은 깊은 통찰력을 제공한다.","고등"],
+      ["inspire",["영감을 주다","고무하다"],"Her speech inspired the youth.","그녀의 연설이 젊은이들에게 영감을 주었다.","고등"],
+      ["instinct",["본능"],"Birds migrate by natural instinct.","새들은 타고난 본능으로 이동한다.","고등"],
+      ["integrate",["통합하다"],"Integrate new ideas into practice.","새로운 아이디어를 실행에 통합해라.","고등"],
+      ["intense",["강렬한","치열한"],"The competition became intense.","경쟁이 치열해졌다.","고등"],
+      ["interact",["상호작용하다"],"People interact online every day.","사람들은 매일 온라인으로 소통한다.","고등"],
+      ["interpret",["해석하다","통역하다"],"How do you interpret this poem?","이 시를 어떻게 해석하나요?","고등"],
+      ["interrupt",["방해하다","중단시키다"],"Do not interrupt when others talk.","남이 말할 때 방해하지 마라.","고등"],
+      ["investigate",["조사하다","수사하다"],"Police investigate the cause.","경찰이 원인을 조사한다.","고등"],
+      ["involve",["포함하다","관련시키다"],"The project involves teamwork.","그 프로젝트는 팀워크를 포함한다.","고등"],
+      ["isolate",["고립시키다","격리하다"],"Do not isolate yourself from peers.","또래로부터 스스로를 고립시키지 마라.","고등"],
+      ["justify",["정당화하다"],"Nothing can justify violence.","그 무엇도 폭력을 정당화할 수 없다.","고등"],
+      ["modify",["수정하다","변경하다"],"We modified the schedule slightly.","우리는 일정을 약간 수정했다.","고등"],
+      ["motivate",["동기를 부여하다"],"Clear goals motivate learners.","분명한 목표는 학습자에게 동기를 부여한다.","고등"],
+      ["neglect",["방치하다","소홀히 하다"],"Never neglect your daily health.","매일의 건강을 소홀히 하지 마라.","고등"],
+      ["negotiate",["협상하다"],"They negotiated a fair contract.","그들은 공정한 계약을 협상했다.","고등"],
+      ["objective",["객관적인","목표"],"Try to remain objective in debate.","토론에서는 객관적으로 유지하려 해라.","고등"],
+      ["oblige",["강요하다","의무를 지우다"],"The law obliges drivers to stop.","법은 운전자에게 정지를 의무화한다.","고등"],
+      ["observe",["관찰하다","준수하다"],"Observe how plants grow toward light.","식물이 빛을 향해 자라는 것을 관찰해라.","고등"],
+      ["obstacle",["장애물","장벽"],"Lack of time is a major obstacle.","시간 부족이 큰 장애물이다.","고등"],
+      ["obtain",["얻다","획득하다"],"Obtain permission before entering.","들어가기 전에 허가를 받아라.","고등"],
+      ["obvious",["명백한","분명한"],"The answer seems quite obvious.","정답은 꽤 명백해 보인다.","고등"],
+      ["occupy",["차지하다","점유하다"],"Reading occupies most of her time.","독서가 그녀 시간의 대부분을 차지한다.","고등"],
+      ["occur",["일어나다","발생하다"],"Mistakes can occur at any time.","실수는 언제든 발생할 수 있다.","고등"],
+      ["oppose",["반대하다"],"Many citizens oppose the new tax.","많은 시민이 새 세금에 반대한다.","고등"],
+      ["overcome",["극복하다"],"We can overcome any difficulty.","우리는 어떤 어려움도 극복할 수 있다.","고등"],
+      ["participate",["참여하다","참가하다"],"Everyone can participate in class.","누구나 수업에 참여할 수 있다.","고등"],
+      ["perceive",["인지하다","인식하다"],"We perceive colors differently.","우리는 색을 다르게 인식한다.","고등"],
+      ["persist",["지속하다","고집하다"],"If symptoms persist, see a doctor.","증상이 지속되면 의사를 만나라.","고등"],
+      ["persuade",["설득하다"],"She persuaded him to join us.","그녀는 그가 합류하도록 설득했다.","고등"],
+      ["potential",["잠재적인","잠재력"],"Every student has great potential.","모든 학생은 큰 잠재력을 지닌다.","고등"],
+      ["predict",["예측하다","예언하다"],"It is hard to predict the weather.","날씨를 예측하기는 어렵다.","고등"],
+      ["preserve",["보존하다","보호하다"],"Preserve historical sites carefully.","역사 유적지를 조심히 보존해라.","고등"],
+      ["prevent",["막다","예방하다"],"Seatbelts prevent serious injuries.","안전벨트는 심각한 부상을 막아준다.","고등"],
+      ["previous",["이전의"],"Review the previous lesson first.","먼저 이전 수업을 복습해라.","고등"],
+      ["principle",["원칙","원리"],"Stick to your basic principles.","기본 원칙을 고수해라.","고등"],
+      ["priority",["우선순위"],"Safety is our top priority.","안전이 우리의 최우선 순위다.","고등"],
+      ["promote",["촉진하다","승진시키다"],"Parks promote community health.","공원은 지역사회 건강을 증진한다.","고등"],
+      ["propose",["제안하다"],"He proposed a creative solution.","그가 창의적인 해결책을 제안했다.","고등"],
+      ["pursue",["추구하다"],"Pursue what truly interests you.","진정으로 흥미로운 것을 추구해라.","고등"],
+      ["reluctant",["꺼리는","주저하는"],"He was reluctant to speak first.","그는 먼저 말하는 것을 꺼렸다.","고등"],
+      ["substantial",["상당한","실질적인"],"They made substantial progress.","그들은 상당한 진전을 이루었다.","고등"]
+    ];
+
+    function toObj(arr) {
+      return { word: arr[0], meanings: arr[1], exEn: arr[2], exKo: arr[3], level: arr[4] };
+    }
+
+    function getLocalDateKey(date = new Date()) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, "0");
+      const d = String(date.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    let extraMidPool = JSON.parse(localStorage.getItem("v100_extraMid") || "[]");
+    let extraHighPool = JSON.parse(localStorage.getItem("v100_extraHigh") || "[]");
+
+    function getFullMidPool() { return [...BASE_MID_POOL, ...extraMidPool]; }
+    function getFullHighPool() { return [...BASE_HIGH_POOL, ...extraHighPool]; }
+
+    let usedMidWords = JSON.parse(localStorage.getItem("v100_usedMid") || "[]");
+    let usedHighWords = JSON.parse(localStorage.getItem("v100_usedHigh") || "[]");
+
+    let highCount = parseInt(localStorage.getItem("v100_highCount") ?? "50", 10);
+    let currentDateKey = localStorage.getItem("v100_lastDate") || "";
+    let activeDeck = JSON.parse(localStorage.getItem("v100_deck") || "null");
+    let masteredMap = JSON.parse(localStorage.getItem("v100_mastered") || "{}");
+
+    let lastAnimatedCatCount = Math.floor(
+      (activeDeck || []).filter(w => masteredMap[w.word]).length / 10
+    );
+
+    let studyIndex = 0;
+    let testQueue = [];
+    let testIndex = 0;
+    let wrongQueue = [];
+    let correctCount = 0;
+    let currentEvaluated = false;
+    let lastResult = null;
+
+    function getMasteredCount() {
+      return activeDeck.filter(w => !!masteredMap[w.word]).length;
+    }
+
+    function saveAllState() {
+      localStorage.setItem("v100_extraMid", JSON.stringify(extraMidPool));
+      localStorage.setItem("v100_extraHigh", JSON.stringify(extraHighPool));
+      localStorage.setItem("v100_usedMid", JSON.stringify(usedMidWords));
+      localStorage.setItem("v100_usedHigh", JSON.stringify(usedHighWords));
+      localStorage.setItem("v100_highCount", String(highCount));
+      localStorage.setItem("v100_lastDate", currentDateKey);
+      localStorage.setItem("v100_deck", JSON.stringify(activeDeck));
+      localStorage.setItem("v100_mastered", JSON.stringify(masteredMap));
+    }
+
+    function pickNonOverlapping(pool, count, usedList, prevWordSet) {
+      if (count <= 0) return { picked: [], nextUsed: usedList, cycleReset: false };
+
+      const usedSet = new Set(usedList);
+      let unused = pool.filter(item => !usedSet.has(item[0]));
+
+      if (unused.length >= count) {
+        const chosen = [...unused].sort(() => Math.random() - 0.5).slice(0, count);
+        const nextUsed = [...usedList, ...chosen.map(c => c[0])];
+        return { picked: chosen.map(toObj), nextUsed, cycleReset: false };
+      }
+
+      const pickedArr = [...unused];
+      const pickedWordSet = new Set(pickedArr.map(x => x[0]));
+      const need = count - pickedArr.length;
+
+      let refillCandidates = pool.filter(item => !pickedWordSet.has(item[0]) && !prevWordSet.has(item[0]));
+      if (refillCandidates.length < need) {
+        refillCandidates = pool.filter(item => !pickedWordSet.has(item[0]));
+      }
+      const refill = [...refillCandidates].sort(() => Math.random() - 0.5).slice(0, need);
+      const finalArr = [...pickedArr, ...refill];
+      const nextUsed = finalArr.map(c => c[0]);
+
+      return { picked: finalArr.map(toObj), nextUsed, cycleReset: true };
+    }
+
+    function buildNonOverlappingDeck(hCount, prevDeck) {
+      const mCount = 100 - hCount;
+      const prevSet = new Set((prevDeck || []).map(w => w.word));
+
+      const highRes = pickNonOverlapping(getFullHighPool(), hCount, usedHighWords, prevSet);
+      const midRes = pickNonOverlapping(getFullMidPool(), mCount, usedMidWords, prevSet);
+
+      usedHighWords = highRes.nextUsed;
+      usedMidWords = midRes.nextUsed;
+
+      return {
+        deck: [...midRes.picked, ...highRes.picked],
+        cycleReset: highRes.cycleReset || midRes.cycleReset
+      };
+    }
+
+    function performMidnightReset(todayKey, showBanner) {
+      const prevDeck = activeDeck || [];
+      const res = buildNonOverlappingDeck(highCount, prevDeck);
+
+      activeDeck = res.deck;
+      masteredMap = {};
+      lastAnimatedCatCount = 0;
+      currentDateKey = todayKey;
+      studyIndex = 0;
+      testQueue = [];
+      wrongQueue = [];
+      saveAllState();
+
+      if (showBanner) {
+        const banner = document.getElementById("midnight-banner");
+        const msg = res.cycleReset
+          ? `🌙 자정 초기화 완료 (${todayKey})! 단어를 모두 1회독해 새 사이클의 100단어가 준비되었습니다.`
+          : `🌙 자정 초기화 완료 (${todayKey})! 어제와 겹치지 않는 새로운 100단어가 생성되었습니다.`;
+        document.getElementById("midnight-banner-text").textContent = msg;
+        banner.classList.remove("hidden");
+      }
+
+      if (!document.getElementById("view-test").classList.contains("hidden")) {
+        switchTab("board");
+      } else {
+        renderBoard();
+        if (!document.getElementById("view-study").classList.contains("hidden")) renderStudy();
+      }
+    }
+
+    function checkDateAndInit() {
+      const todayKey = getLocalDateKey();
+      if (!activeDeck || activeDeck.length === 0 || !currentDateKey) {
+        performMidnightReset(todayKey, false);
+      } else if (currentDateKey !== todayKey) {
+        performMidnightReset(todayKey, true);
+      }
+    }
+
+    function tickMidnightWatch() {
+      const now = new Date();
+      const nowKey = getLocalDateKey(now);
+
+      if (currentDateKey && nowKey !== currentDateKey) {
+        performMidnightReset(nowKey, true);
+      }
+
+      const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
+      const diffSec = Math.max(0, Math.floor((nextMidnight - now) / 1000));
+      const hh = String(Math.floor(diffSec / 3600)).padStart(2, "0");
+      const mm = String(Math.floor((diffSec % 3600) / 60)).padStart(2, "0");
+      const ss = String(diffSec % 60).padStart(2, "0");
+
+      document.getElementById("midnight-countdown").textContent = `🌙 자정 초기화까지 ${hh}:${mm}:${ss}`;
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) tickMidnightWatch();
+    });
+
+    function onSliderMove(val) {
+      const h = parseInt(val, 10);
+      document.getElementById("level-ratio-label").textContent = `고등 ${h}개 + 중학 기초 ${100 - h}개`;
+    }
+
+    function setPreset(val) {
+      document.getElementById("high-count-slider").value = val;
+      onSliderMove(val);
+      generateNewNonOverlappingSet();
+    }
+
+    function generateNewNonOverlappingSet() {
+      const h = parseInt(document.getElementById("high-count-slider").value, 10);
+      if (Object.keys(masteredMap).length > 0) {
+        if (!confirm(`고등 ${h}개 + 중학 ${100 - h}개로 겹치지 않는 새 100단어를 뽑을까요?\n(현재 발자국과 고양이 얼굴은 초기화됩니다)`)) return;
+      }
+      highCount = h;
+      const res = buildNonOverlappingDeck(highCount, activeDeck);
+      activeDeck = res.deck;
+      masteredMap = {};
+      lastAnimatedCatCount = 0;
+      studyIndex = 0;
+      saveAllState();
+      renderBoard();
+    }
+
+    function speakWord(text, rate = 1.0) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US";
+      u.rate = rate;
+      const voices = window.speechSynthesis.getVoices();
+      const en = voices.find(v => v.lang.startsWith("en-US")) || voices.find(v => v.lang.startsWith("en"));
+      if (en) u.voice = en;
+      window.speechSynthesis.speak(u);
+    }
+
+    function switchTab(tab) {
+      ["board", "study", "test"].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tab);
+        document.getElementById(`tab-${t}`).classList.toggle("active", t === tab);
+      });
+      if (tab === "board") renderBoard();
+      if (tab === "study") renderStudy();
+      if (tab === "test" && testQueue.length === 0) startTest("all");
+    }
+
+    function renderCatMilestones(masteredCount) {
+      const unlockedCats = Math.min(10, Math.floor(masteredCount / 10));
+      document.getElementById("cat-count-pill").textContent = `모은 고양이: ${unlockedCats} / 10마리`;
+
+      const grid = document.getElementById("cat-milestone-grid");
+      grid.innerHTML = "";
+
+      for (let i = 0; i < 10; i++) {
+        const targetCount = (i + 1) * 10;
+        const isUnlocked = i < unlockedCats;
+        const isNewlyUnlocked = isUnlocked && i >= lastAnimatedCatCount;
+
+        const slot = document.createElement("div");
+        slot.className = `cat-slot ${isUnlocked ? "unlocked" : ""}`;
+        slot.title = isUnlocked
+          ? `${targetCount}단어 달성! (${CAT_THEMES[i].name})`
+          : `${targetCount}단어를 외우면 고양이 얼굴이 나타나요!`;
+
+        if (isUnlocked) {
+          slot.innerHTML = `
+            <div class="${isNewlyUnlocked ? "cat-face-appear" : ""}">${getCatFaceSVG(i, 40)}</div>
+            <div class="cat-slot-label">${targetCount}개 ✨</div>
+          `;
+          slot.onclick = () => {
+            slot.querySelector("svg").style.transform = "scale(1.18) rotate(-6deg)";
+            setTimeout(() => {
+              const svg = slot.querySelector("svg");
+              if (svg) svg.style.transform = "";
+            }, 220);
+          };
+        } else {
+          slot.innerHTML = `
+            <div class="cat-locked-circle">?</div>
+            <div class="cat-slot-label">${targetCount}개</div>
+          `;
+        }
+        grid.appendChild(slot);
+      }
+
+      lastAnimatedCatCount = unlockedCats;
+    }
+
+    function renderBoard() {
+      document.getElementById("high-count-slider").value = highCount;
+      onSliderMove(highCount);
+
+      const totalMid = getFullMidPool().length;
+      const totalHigh = getFullHighPool().length;
+      const usedMidSet = new Set(usedMidWords);
+      const usedHighSet = new Set(usedHighWords);
+      const remMid = getFullMidPool().filter(x => !usedMidSet.has(x[0])).length;
+      const remHigh = getFullHighPool().filter(x => !usedHighSet.has(x[0])).length;
+
+      document.getElementById("pool-status-text").textContent =
+        `오늘(${currentDateKey}) | 미출제 잔여 단어: 중학 ${remMid}/${totalMid}개 · 고등 ${remHigh}/${totalHigh}개`;
+
+      const grid = document.getElementById("stamp-grid");
+      grid.innerHTML = "";
+
+      let masteredCount = 0;
+      activeDeck.forEach((item, idx) => {
+        const isMastered = !!masteredMap[item.word];
+        if (isMastered) masteredCount++;
+
+        const cell = document.createElement("div");
+        cell.className = `stamp-cell ${isMastered ? "mastered" : ""}`;
+        cell.title = `${item.word} : ${item.meanings.join(", ")}`;
+        cell.onclick = () => {
+          studyIndex = idx;
+          switchTab("study");
+        };
+
+        const isHigh = item.level === "고등";
+        cell.innerHTML = `
+          <div class="cell-top">
+            <span>#${idx + 1}</span>
+            <span class="${isHigh ? "tag-high" : "tag-mid"}">${isHigh ? "고" : "중"}</span>
+          </div>
+          <div class="cell-word">${item.word}</div>
+          ${isMastered ? `<div class="paw-stamp">${getCatPawSVG(24, "#ec4899")}</div>` : ""}
+        `;
+        grid.appendChild(cell);
+      });
+
+      const total = activeDeck.length;
+      const pct = total ? Math.round((masteredCount / total) * 100) : 0;
+      document.getElementById("board-summary").textContent = `고양이 발자국 도장: ${masteredCount} / ${total} (${pct}%)`;
+      document.getElementById("board-progress-fill").style.width = `${pct}%`;
+
+      renderCatMilestones(masteredCount);
+
+      const unmasteredBtn = document.getElementById("btn-test-unmastered");
+      const remain = total - masteredCount;
+      unmasteredBtn.textContent = `⚡ 미완료(${remain}개)만 시험`;
+      unmasteredBtn.disabled = remain === 0;
+    }
+
+    function renderStudy() {
+      if (studyIndex >= activeDeck.length) studyIndex = 0;
+      const item = activeDeck[studyIndex];
+      document.getElementById("study-level").textContent = item.level === "고등" ? "고등 모의고사" : "중학 기초·필수";
+      document.getElementById("study-counter").textContent = `${studyIndex + 1} / ${activeDeck.length}`;
+      document.getElementById("study-word").textContent = item.word;
+      document.getElementById("study-meaning").textContent = item.meanings.join(", ");
+      document.getElementById("study-ex-en").textContent = item.exEn || "";
+      document.getElementById("study-ex-ko").textContent = item.exKo || "";
+
+      document.getElementById("study-mastered-badge").classList.toggle("hidden", !masteredMap[item.word]);
+      loadWordPhoto("study", item.word);
+
+      if (document.getElementById("auto-speak-study").checked) speakWord(item.word);
+    }
+
+    function moveStudy(delta) {
+      studyIndex = (studyIndex + delta + activeDeck.length) % activeDeck.length;
+      renderStudy();
+    }
+
+    function startTest(mode) {
+      if (mode === "all") testQueue = [...activeDeck];
+      else if (mode === "unmastered") testQueue = activeDeck.filter(w => !masteredMap[w.word]);
+      else if (mode === "retry") testQueue = [...wrongQueue];
+
+      if (testQueue.length === 0) {
+        alert("시험 볼 단어가 없습니다! (모두 고양이 발자국 완료)");
+        return;
+      }
+
+      testQueue.sort(() => Math.random() - 0.5);
+      testIndex = 0;
+      wrongQueue = [];
+      correctCount = 0;
+
+      ["board", "study", "test"].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle("hidden", t !== "test");
+        document.getElementById(`tab-${t}`).classList.toggle("active", t === "test");
+      });
+
+      document.getElementById("test-active-area").classList.remove("hidden");
+      document.getElementById("test-result-area").classList.add("hidden");
+
+      const badgeText = mode === "retry"
+        ? `🔥 틀린 단어 재시험 (${testQueue.length}개)`
+        : mode === "unmastered"
+          ? `⚡ 미완료 단어 시험 (${testQueue.length}개)`
+          : `🎧 전체 시험 - 기초 포함 (${testQueue.length}개)`;
+      document.getElementById("test-mode-badge").textContent = badgeText;
+
+      loadTestQuestion();
+    }
+
+    function loadTestQuestion() {
+      currentEvaluated = false;
+      lastResult = null;
+      const item = testQueue[testIndex];
+
+      document.getElementById("test-counter").textContent = `${testIndex + 1} / ${testQueue.length}`;
+      document.getElementById("test-progress-fill").style.width = `${Math.round((testIndex / testQueue.length) * 100)}%`;
+
+      const sp = document.getElementById("input-spelling");
+      const mn = document.getElementById("input-meaning");
+      sp.value = "";
+      mn.value = "";
+      sp.disabled = false;
+      mn.disabled = false;
+
+      document.getElementById("test-feedback").classList.add("hidden");
+      document.getElementById("btn-submit-answer").classList.remove("hidden");
+      document.getElementById("btn-next-question").classList.add("hidden");
+
+      toggleTestPhotoVisibility();
+      loadWordPhoto("test", item.word);
+
+      sp.focus();
+      setTimeout(() => speakWord(item.word, 1.0), 150);
+    }
+
+    function speakTestWord(rate) {
+      if (testQueue[testIndex]) speakWord(testQueue[testIndex].word, rate);
+    }
+
+    function checkMeaningMatch(userInput, validMeanings) {
+      const clean = s => s.replace(/[\s.,~!()]/g, "").replace(/(하다|다)$/g, "");
+      const u = clean(userInput);
+      if (!u) return false;
+      return validMeanings.some(m => {
+        const target = clean(m);
+        return target === u || (u.length >= 2 && (target.includes(u) || u.includes(target)));
+      });
+    }
+
+    function buildPassFeedbackHtml(item, wasAlreadyMastered) {
+      const totalMastered = getMasteredCount();
+      let milestoneHtml = "";
+      if (!wasAlreadyMastered && totalMastered > 0 && totalMastered % 10 === 0 && totalMastered <= 100) {
+        const catIdx = (totalMastered / 10) - 1;
+        milestoneHtml = `
+          <div class="milestone-toast">
+            ${getCatFaceSVG(catIdx, 42)}
+            <div>
+              🎉 ${totalMastered}단어 달성! (${CAT_THEMES[catIdx].name})<br>
+              <span style="font-size:0.78rem; color:var(--muted);">도장판에 새로운 고양이 얼굴이 나타났어요!</span>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div style="display:flex; align-items:center; gap:8px;">
+          ${getCatPawSVG(22, "#db2777")}
+          <div>
+            <strong>정답! 고양이 발자국 마스터 도장 꾹!</strong><br>
+            <b>${item.word}</b> : ${item.meanings.join(", ")}
+          </div>
+        </div>
+        ${milestoneHtml}
+      `;
+    }
+
+    function submitTestAnswer() {
+      if (currentEvaluated) return;
+      const item = testQueue[testIndex];
+      const spVal = document.getElementById("input-spelling").value.trim();
+      const mnVal = document.getElementById("input-meaning").value.trim();
+
+      const spOk = spVal.toLowerCase() === item.word.toLowerCase();
+      const mnOk = checkMeaningMatch(mnVal, item.meanings);
+      const allOk = spOk && mnOk;
+
+      currentEvaluated = true;
+      lastResult = { item, spOk, mnOk, allOk };
+
+      document.getElementById("input-spelling").disabled = true;
+      document.getElementById("input-meaning").disabled = true;
+      document.getElementById("btn-submit-answer").classList.add("hidden");
+      document.getElementById("btn-next-question").classList.remove("hidden");
+
+      const fb = document.getElementById("test-feedback");
+      fb.classList.remove("hidden", "feedback-pass", "feedback-fail");
+
+      if (allOk) {
+        const wasAlready = !!masteredMap[item.word];
+        correctCount++;
+        masteredMap[item.word] = true;
+        saveAllState();
+        fb.classList.add("feedback-pass");
+        fb.innerHTML = buildPassFeedbackHtml(item, wasAlready);
+      } else {
+        wrongQueue.push(item);
+        fb.classList.add("feedback-fail");
+        const overrideBtn = (spOk && !mnOk)
+          ? `<br><button class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="overridePass()">뜻 정답으로 인정하기</button>`
+          : "";
+        fb.innerHTML = `
+          <strong>❌ 오답 (마지막 재시험에 추가됨)</strong><br>
+          • 스펠링: ${spOk ? "✅ 통과" : `❌ 정답은 <b>${item.word}</b>`}<br>
+          • 뜻: ${mnOk ? "✅ 통과" : `❌ 정답은 <b>${item.meanings.join(", ")}</b>`}
+          ${overrideBtn}
+        `;
+      }
+    }
+
+    function overridePass() {
+      if (!lastResult || lastResult.allOk) return;
+      const item = lastResult.item;
+      const wasAlready = !!masteredMap[item.word];
+      wrongQueue = wrongQueue.filter(w => w.word !== item.word);
+      correctCount++;
+      masteredMap[item.word] = true;
+      saveAllState();
+
+      const fb = document.getElementById("test-feedback");
+      fb.classList.remove("feedback-fail");
+      fb.classList.add("feedback-pass");
+      fb.innerHTML = buildPassFeedbackHtml(item, wasAlready);
+    }
+
+    function nextTestQuestion() {
+      testIndex++;
+      if (testIndex < testQueue.length) loadTestQuestion();
+      else showTestResult();
+    }
+
+    function showTestResult() {
+      document.getElementById("test-active-area").classList.add("hidden");
+      document.getElementById("test-result-area").classList.remove("hidden");
+      document.getElementById("test-progress-fill").style.width = "100%";
+
+      const total = testQueue.length;
+      document.getElementById("result-title").textContent = wrongQueue.length === 0
+        ? `🐾 ${total}개 전부 통과! 발자국 마스터 완료!`
+        : `결과: ${total}개 중 ${correctCount}개 정답`;
+      document.getElementById("result-desc").textContent = wrongQueue.length === 0
+        ? "모든 단어에 고양이 발자국 도장이 찍혔습니다!"
+        : `틀린 ${wrongQueue.length}개 단어를 마지막 재시험으로 마스터해 보세요.`;
+
+      const wrongSec = document.getElementById("wrong-words-section");
+      const wrongBox = document.getElementById("wrong-words-container");
+      if (wrongQueue.length === 0) {
+        wrongSec.classList.add("hidden");
+      } else {
+        wrongSec.classList.remove("hidden");
+        wrongBox.innerHTML = wrongQueue.map(w => `
+          <div class="wrong-item">
+            <strong>${w.word}</strong>
+            <span>${w.meanings.join(", ")}</span>
+          </div>
+        `).join("");
+      }
+      renderBoard();
+    }
+
+    document.getElementById("input-spelling").addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        document.getElementById("input-meaning").focus();
+      }
+    });
+    document.getElementById("input-meaning").addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        if (!currentEvaluated) submitTestAnswer();
+        else nextTestQuestion();
+      }
+    });
+
+    function resetStampsOnly() {
+      if (!confirm("오늘의 100단어는 유지하고, 찍힌 발자국 도장과 고양이 얼굴만 초기화할까요?")) return;
+      masteredMap = {};
+      lastAnimatedCatCount = 0;
+      saveAllState();
+      renderBoard();
+    }
+
+    function openImportModal() { document.getElementById("import-modal").classList.add("open"); }
+    function closeImportModal() { document.getElementById("import-modal").classList.remove("open"); }
+
+    function addWordsToPool() {
+      const raw = document.getElementById("import-textarea").value.trim();
+      if (!raw) return alert("단어를 입력해 주세요.");
+      const existingAll = new Set([...getFullMidPool(), ...getFullHighPool()].map(x => x[0].toLowerCase()));
+      const lines = raw.split("\n").map(l => l.trim()).filter(Boolean);
+      let addedMid = 0, addedHigh = 0;
+
+      for (const line of lines) {
+        const p = line.split("|").map(x => x.trim());
+        if (p.length < 2 || !p[0] || !p[1]) continue;
+        if (existingAll.has(p[0].toLowerCase())) continue;
+
+        const lvl = (p[4] && p[4].includes("중")) ? "중학" : "고등";
+        const entry = [
+          p[0],
+          p[1].split(",").map(m => m.trim()).filter(Boolean),
+          p[2] || "",
+          p[3] || "",
+          lvl
+        ];
+        existingAll.add(p[0].toLowerCase());
+        if (lvl === "중학") { extraMidPool.push(entry); addedMid++; }
+        else { extraHighPool.push(entry); addedHigh++; }
+      }
+
+      if (addedMid + addedHigh === 0) return alert("새로 추가할 단어가 없거나 이미 존재하는 단어입니다.");
+      saveAllState();
+      closeImportModal();
+      renderBoard();
+      alert(`중학 ${addedMid}개, 고등 ${addedHigh}개가 풀에 추가되었습니다! 다음 100단어 생성부터 반영됩니다.`);
+    }
+
+    function clearHistoryAll() {
+      if (!confirm("지금까지 출제되었던 단어 기록을 모두 초기화할까요?")) return;
+      usedMidWords = activeDeck.filter(w => w.level === "중학").map(w => w.word);
+      usedHighWords = activeDeck.filter(w => w.level === "고등").map(w => w.word);
+      saveAllState();
+      closeImportModal();
+      renderBoard();
+    }
+
+    checkDateAndInit();
+    renderBoard();
+    tickMidnightWatch();
+    setInterval(tickMidnightWatch, 1000);
+  </script>
+</body>
+</html>
